@@ -557,6 +557,6 @@ em{font-style:normal}
 .quake-brace-demo i:nth-child(3){top:0;left:0;right:auto;width:3px;height:100%;transform:rotate(-34deg);transform-origin:top left}
 .quake-brace-demo b{position:absolute;inset:0;border:0;border-top:3px solid var(--orange);transform:skewY(-34deg)}
 .quake-brace-demo span{font-size:10px;font-weight:800}
-@keyframes quake-building{0%,100%{transform:rotate(calc(var(--quake-sway) * -1))}50%{transform:rotate(var(--quake-sway))}}
+@keyframes quake-building{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @keyframes quake-ground{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
 @media(max-width:700px){.quake-controls,.quake-model-wrap{grid-template-columns:1fr}.quake-model{height:205px}.quake-readout{min-height:120px}.quake-frequency-demo{grid-template-columns:1fr}.quake-frequency-bars{justify-content:center}}
