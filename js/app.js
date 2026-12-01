@@ -45,7 +45,7 @@ let activeMission='road';
 let bridgeState={step:0,answers:{},completed:false};
 try{const savedBridge=JSON.parse(localStorage.getItem('academy-mission-002-state')||'null');if(savedBridge&&Number.isInteger(savedBridge.step)&&savedBridge.step>=0&&savedBridge.step<=6)bridgeState={...bridgeState,...savedBridge,answers:savedBridge.answers||{}};}catch(error){console.warn('Не удалось восстановить прогресс миссии 002',error);}
 function saveBridge(){try{localStorage.setItem('academy-mission-002-state',JSON.stringify(bridgeState));}catch(error){console.warn('Не удалось сохранить прогресс моста',error);}}
-function switchMission(which){activeMission=which;document.querySelectorAll('.mission-pick').forEach(x=>x.classList.toggle('active',x.dataset.mission===which));const bridge=which==='bridge',tower=which==='tower';document.getElementById('sidebarCase').textContent=tower?'003':bridge?'002':'001';document.getElementById('sidebarTitle').textContent=tower?'Почему башня не падает?':bridge?'Сможет ли мост выдержать грузовик?':'Весеннее разрушение дороги';document.getElementById('sidebarDescription').textContent=tower?'Исследуй, как высота, ширина основания и боковой ветер влияют на устойчивость башни.':bridge?'На старом мосту заметно прогибается пролёт, когда рядом оказывается тяжёлый грузовик.':'На загородной дороге после зимы появились трещины, просадки и выбоины.';document.getElementById('sidebarTime').textContent=tower?'◷ 8–12 мин':bridge?'◷ 8–12 мин':'◷ 10–15 мин';document.getElementById('sidebarTopic').textContent=tower?'⌖ Статика':bridge?'⌖ Механика':'⌖ Геотехника';renderMission();}
+function switchMission(which){activeMission=which;document.querySelectorAll('.mission-pick').forEach(x=>x.classList.toggle('active',x.dataset.mission===which));const bridge=which==='bridge',tower=which==='tower',quake=which==='quake';document.getElementById('sidebarCase').textContent=quake?'004':tower?'003':bridge?'002':'001';document.getElementById('sidebarTitle').textContent=quake?'Почему здания выдерживают землетрясения?':tower?'Почему башня не падает?':bridge?'Сможет ли мост выдержать грузовик?':'Весеннее разрушение дороги';document.getElementById('sidebarDescription').textContent=quake?'Исследуй колебания грунта, резонанс и способы защиты зданий.':tower?'Исследуй, как высота, ширина основания и боковой ветер влияют на устойчивость башни.':bridge?'На старом мосту заметно прогибается пролёт, когда рядом оказывается тяжёлый грузовик.':'На загородной дороге после зимы появились трещины, просадки и выбоины.';document.getElementById('sidebarTime').textContent=quake?'◷ 10–12 мин':tower?'◷ 8–12 мин':bridge?'◷ 8–12 мин':'◷ 10–15 мин';document.getElementById('sidebarTopic').textContent=quake?'⌖ Сейсмостойкость':tower?'⌖ Статика':bridge?'⌖ Механика':'⌖ Геотехника';renderMission();}
 document.querySelectorAll('.mission-pick').forEach(x=>x.addEventListener('click',()=>switchMission(x.dataset.mission)));
 function renderBridgeMission(){
  const step=bridgeState.step;const labels=['ЭТАП 01 / СИТУАЦИЯ','ЭТАП 02 / ГИПОТЕЗА','ЭТАП 03 / ЭКСПЕРИМЕНТ','ЭТАП 04 / ДАННЫЕ','ЭТАП 05 / РЕШЕНИЕ','ЭТАП 06 / ВЫВОД','МИССИЯ ЗАВЕРШЕНА'];const progress=[0,18,38,58,78,92,100];stepLabel.textContent=labels[step];updateProgress(progress[step]);
@@ -153,9 +153,103 @@ function renderTowerMission(){
  }
 }
 
+
+let quakeState={step:0,answers:{},completed:false};
+try{const savedQuake=JSON.parse(localStorage.getItem('academy-mission-004-state')||'null');if(savedQuake&&Number.isInteger(savedQuake.step)&&savedQuake.step>=0&&savedQuake.step<=6)quakeState={...quakeState,...savedQuake,answers:savedQuake.answers||{}};}catch(error){console.warn('Не удалось восстановить прогресс миссии 004',error);}
+function saveQuake(){try{localStorage.setItem('academy-mission-004-state',JSON.stringify(quakeState));}catch(error){console.warn('Не удалось сохранить прогресс миссии 004',error);}}
+function renderQuakeMission(){
+ const step=quakeState.step;
+ const labels=['ЭТАП 01 / СИТУАЦИЯ','ЭТАП 02 / ГИПОТЕЗА','ЭТАП 03 / ЭКСПЕРИМЕНТ','ЭТАП 04 / ПОНЯТИЕ','ЭТАП 05 / РЕШЕНИЕ','ЭТАП 06 / ВЫВОД','МИССИЯ ЗАВЕРШЕНА'];
+ const progress=[0,18,38,58,78,92,100];stepLabel.textContent=labels[step];updateProgress(progress[step]);
+ const next=n=>{quakeState.step=n;saveQuake();renderQuakeMission();};
+ if(step===0){
+  missionContent.innerHTML=['<h2>Земля качается!</h2><p class="mission-copy">Во время землетрясения грунт движется, а здания начинают колебаться. Одни конструкции повреждаются сильнее других.</p>',
+  '<div class="quake-scene"><div class="quake-sky"></div><div class="quake-ground"></div><div class="quake-crack"></div><div class="quake-building quake-building-a"><i></i><i></i><i></i><b></b></div><div class="quake-building quake-building-b"><i></i><i></i><i></i><b></b></div><div class="quake-wave">〰 〰 〰</div></div>',
+  note('Строитель: «Может, нужно просто построить здание покрепче?»','Инженер: «Прочность важна. Но нужно понять, как здание движется во время толчков».'),
+  '<div class="mission-callout"><span>ТВОЯ МИССИЯ</span><b>Узнать, почему здания по-разному реагируют на землетрясение и как снизить риск повреждений.</b></div>',
+  '<button class="button button-primary" id="quakeNext">Начать исследование <span>→</span></button>'].join('');
+  document.getElementById('quakeNext').addEventListener('click',()=>next(1));
+ }
+ if(step===1){
+  missionContent.innerHTML=['<h2>Что опасно для здания?</h2>',note('Инженер: «Что может повлиять на поведение здания?»','Выбери гипотезу.'),
+  '<div class="choice-list">',
+  option('quakeHypothesis','ground','Движение грунта','Колебания передаются от грунта фундаменту и зданию.','radio',quakeState.answers.hypothesis==='ground'),
+  option('quakeHypothesis','resonance','Совпадение частоты колебаний','При определённых условиях колебания могут усиливаться.','radio',quakeState.answers.hypothesis==='resonance'),
+  option('quakeHypothesis','structure','Особенности конструкции','Жёсткость, масса, форма и соединения влияют на реакцию здания.','radio',quakeState.answers.hypothesis==='structure'),
+  option('quakeHypothesis','paint','Цвет фасада','Цвет сам по себе не определяет сейсмостойкость.','radio',quakeState.answers.hypothesis==='paint'),
+  '</div><div id="quakeHypothesisFeedback"></div><button class="button button-primary" id="quakeHypothesisCheck">Проверить версию <span>→</span></button>'].join('');
+  bindOptions('quakeHypothesis');
+  document.getElementById('quakeHypothesisCheck').addEventListener('click',()=>{const v=missionContent.querySelector('input[name="quakeHypothesis"]:checked');if(!v)return feedback('quakeHypothesisFeedback','Сначала выбери версию.',true);quakeState.answers.hypothesis=v.value;next(2);});
+ }
+ if(step===2){
+  missionContent.innerHTML=['<h2>Поймай резонанс</h2><p class="mission-copy">У каждого здания есть собственные частоты колебаний. Измени частоту толчков и сравни её с частотой модели.</p>',
+  '<div class="quake-lab"><div class="quake-controls">',
+  '<label class="quake-control"><b>Частота толчков грунта</b><output id="quakeGroundValue">2</output><input id="quakeGroundFreq" type="range" min="1" max="5" step="1" value="2"><small>Условная шкала: от медленных до более частых колебаний.</small></label>',
+  '<label class="quake-control"><b>Собственная частота здания</b><output id="quakeBuildingValue">3</output><input id="quakeBuildingFreq" type="range" min="1" max="5" step="1" value="3"><small>В модели зависит от условных свойств конструкции.</small></label>',
+  '</div><div class="quake-model-wrap"><div class="quake-model" id="quakeModel"><div class="quake-groundline"></div><div class="quake-base"></div><div class="quake-structure"><i></i><i></i><i></i><b></b></div><div class="quake-motion-arrows">↔</div></div><div class="quake-readout" id="quakeReadout"><span>ОТКЛИК МОДЕЛИ</span><b id="quakeResponse">Умеренный</b><div class="risk-track"><i id="quakeResponseFill"></i></div><p id="quakeExplanation">Измени частоты и посмотри, как меняется условный отклик.</p></div></div>',
+  '<label class="quake-isolation"><input id="quakeIsolation" type="checkbox"><span><b>Добавить условную сейсмоизоляцию</b><small>Слой между фундаментом и зданием частично ослабляет передачу движения в этой модели.</small></span></label></div>',
+  '<div class="engineering-note"><span class="engineering-tag">ИНЖЕНЕРНОЕ ПОНЯТИЕ 01</span><h3>Резонанс</h3><p>Если частота внешних толчков близка к собственной частоте системы, колебания при определённых условиях могут заметно усилиться.</p><div class="quake-frequency-demo"><span>ТОЛЧКИ ГРУНТА</span><div class="quake-frequency-bars"><i></i><i></i><i></i><i></i><i></i></div><span>ОТКЛИК ЗДАНИЯ</span></div></div>',
+  '<p class="simulator-footnote">Это условная учебная модель для знакомства с идеей резонанса. Она не рассчитывает землетрясение и не предсказывает поведение реального здания: для этого нужны инженерно-геологические данные, динамические расчёты и нормы проектирования.</p>',
+  '<button class="button button-primary" id="quakeNext">Разобраться в защите зданий <span>→</span></button>'].join('');
+  const ground=document.getElementById('quakeGroundFreq'),building=document.getElementById('quakeBuildingFreq'),isolation=document.getElementById('quakeIsolation');
+  function updateQuake(){
+   const g=Number(ground.value),b=Number(building.value),isolated=isolation.checked;
+   const closeness=1-Math.abs(g-b)/4;
+   const response=Math.round((22+closeness*68)*(isolated?0.58:1));
+   const level=response<38?['Небольшой отклик','В этой учебной модели колебания здания выражены слабо.']:response<65?['Умеренный отклик','Модель показывает заметное движение конструкции.']:['Усиленный отклик','Частоты близки: в модели отклик становится сильнее.'];
+   document.getElementById('quakeGroundValue').textContent=g;
+   document.getElementById('quakeBuildingValue').textContent=b;
+   document.getElementById('quakeResponse').textContent=level[0];
+   document.getElementById('quakeExplanation').textContent=isolated?'Изоляция условно уменьшает передачу движения в модели. В реальности её эффект зависит от проекта и характеристик системы.':level[1];
+   document.getElementById('quakeResponseFill').style.width=response+'%';
+   document.getElementById('quakeModel').style.setProperty('--quake-sway',(response/90*5)+'deg');
+   document.getElementById('quakeModel').dataset.response=response>=65?'high':response>=38?'medium':'low';
+   document.getElementById('quakeReadout').dataset.response=response>=65?'high':response>=38?'medium':'low';
+  }
+  [ground,building,isolation].forEach(el=>{el.addEventListener('input',updateQuake);el.addEventListener('change',updateQuake);});updateQuake();
+  document.getElementById('quakeNext').addEventListener('click',()=>next(3));
+ }
+ if(step===3){
+  missionContent.innerHTML=['<h2>Как здания защищаются?</h2>',
+  '<div class="engineering-note quake-concept"><span class="engineering-tag">ИНЖЕНЕРНОЕ ПОНЯТИЕ 02</span><h3>Сейсмоизоляция</h3><p>Специальные устройства между фундаментом и зданием могут уменьшать передачу части движения грунта на сооружение. Это не делает здание неподвижным и требует точного расчёта.</p><div class="quake-isolator-demo"><div class="quake-demo-building"><i></i><i></i><i></i></div><div class="quake-bearings"><b></b><b></b><b></b></div><div class="quake-demo-ground"></div><small>условный изолирующий слой</small></div></div>',
+  '<div class="engineering-note quake-concept quake-concept-blue"><span class="engineering-tag">ИНЖЕНЕРНОЕ ПОНЯТИЕ 03</span><h3>Пластичность и рассеивание энергии</h3><p>Некоторые элементы конструкции могут контролируемо деформироваться и рассеивать часть энергии колебаний. Важно, чтобы повреждения не приводили к обрушению.</p><div class="quake-brace-demo"><div><i></i><i></i><i></i><b></b></div><span>связи и диагональные элементы</span></div></div>',
+  note('Инженер: «Сейсмостойкость — это целая система»','Учитывают грунт, фундамент, форму здания, материалы, соединения и ожидаемые воздействия.'),
+  '<button class="button button-primary" id="quakeNext">Выбрать инженерные меры <span>→</span></button>'].join('');
+  document.getElementById('quakeNext').addEventListener('click',()=>next(4));
+ }
+ if(step===4){
+  missionContent.innerHTML=['<h2>Собери план защиты</h2>',note('Строитель: «Добавим побольше бетона — и готово?»','Масса сама по себе не гарантирует безопасность. Выбери подходящие инженерные меры.'),
+  '<div class="choice-list">',
+  option('quakeSolution','soil','Изучить грунт и выбрать подходящий фундамент','Условия площадки важны для проекта.','checkbox',quakeState.answers.solutions?.includes('soil')),
+  option('quakeSolution','shape','Продумать форму и регулярность конструкции','Планировка и распределение жёсткости влияют на поведение здания.','checkbox',quakeState.answers.solutions?.includes('shape')),
+  option('quakeSolution','ductile','Предусмотреть пластичные элементы и надёжные связи','Конструкция должна выдерживать расчётные воздействия и контролируемо деформироваться.','checkbox',quakeState.answers.solutions?.includes('ductile')),
+  option('quakeSolution','isolation','Рассмотреть сейсмоизоляцию или демпферы','Их применимость определяют расчётом.','checkbox',quakeState.answers.solutions?.includes('isolation')),
+  option('quakeSolution','mass','Просто сделать здание тяжелее','Большая масса не является универсальной защитой.','checkbox',quakeState.answers.solutions?.includes('mass')),
+  '</div><div id="quakeSolutionFeedback"></div><button class="button button-primary" id="quakeSolutionCheck">Проверить план <span>→</span></button>'].join('');
+  bindOptions('quakeSolution','checkbox');
+  document.getElementById('quakeSolutionCheck').addEventListener('click',()=>{const vals=[...missionContent.querySelectorAll('input[name="quakeSolution"]:checked')].map(x=>x.value);quakeState.answers.solutions=vals;if(!vals.some(x=>['soil','shape','ductile','isolation'].includes(x))||vals.includes('mass')){saveQuake();return feedback('quakeSolutionFeedback','Подсказка: выбери хотя бы одну инженерную меру и не полагайся только на увеличение массы.',true);}next(5);});
+ }
+ if(step===5){
+  const vals=quakeState.answers.solutions||[];
+  const messages=vals.includes('isolation')?['Хороший инженерный план!','Ты учёл, что сейсмоизоляция может помочь уменьшить передачу движения, но её применимость подтверждают расчётами.']:['Ты собрал инженерный план!','Защита здания начинается с изучения площадки и расчёта всей конструкции. Одного универсального приёма не существует.'];
+  missionContent.innerHTML=['<h2>'+messages[0]+'</h2>','<div class="mission-feedback">'+messages[1]+'</div>',
+  '<div class="solution-plan"><span>ЗАПОМНИ</span><b>Грунт → фундамент → конструкция → связи</b><p>Сейсмостойкость — результат совместной работы многих частей здания. Конструкция должна безопасно воспринимать колебания и контролируемо рассеивать энергию.</p></div>',
+  note('Инженер: «Не существует одной волшебной детали»','Настоящие здания проектируют по нормам с учётом сейсмичности района, грунта, фундамента и динамических характеристик конструкции.'),
+  '<button class="button button-primary" id="quakeFinish">Завершить миссию <span>✓</span></button>'].join('');
+  document.getElementById('quakeFinish').addEventListener('click',()=>{quakeState.completed=true;quakeState.step=6;saveQuake();renderQuakeMission();});
+ }
+ if(step===6){
+  missionContent.innerHTML=['<div class="mission-complete-mark">★</div><h2>Землетрясение исследовано!</h2><p class="mission-copy">Ты изучил колебания, проверил идею резонанса и собрал план инженерной защиты.</p>',
+  '<div class="mission-callout"><span>ДОСЬЕ №004 ЗАКРЫТО</span><b>Теперь ты знаешь: сейсмостойкость создаётся расчётом всей системы, а не одной усиленной деталью.</b></div>',
+  '<button class="button button-primary" id="quakeRestart">Пройти миссию заново <span>↻</span></button>'].join('');
+  document.getElementById('quakeRestart').addEventListener('click',()=>{quakeState={step:0,answers:{},completed:false};saveQuake();renderQuakeMission();});
+ }
+}
+
 function renderMission(){
  if(activeMission==='tower'){renderTowerMission();return;}
  if(activeMission==='bridge'){renderBridgeMission();return;}
+ if(activeMission==='quake'){renderQuakeMission();return;}
  const step=missionState.step;
  const labels=['ЭТАП 01 / СИТУАЦИЯ','ЭТАП 02 / ГИПОТЕЗА','ЭТАП 03 / ИССЛЕДОВАНИЕ','ЭТАП 04 / ДИАГНОСТИКА','ЭТАП 05 / РЕШЕНИЕ','ЭТАП 06 / ПРОВЕРКА','МИССИЯ ЗАВЕРШЕНА'];
  stepLabel.textContent=labels[step];updateProgress(stepProgress[step]);
