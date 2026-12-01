@@ -112,7 +112,7 @@ function renderTowerMission(){
    document.getElementById('towerModel').style.setProperty('--tower-width',(35+b*7)+'px');
    document.getElementById('towerCenter').style.left=(50+Math.min(28,ratio*10))+'%';
    document.getElementById('towerFootprint').style.width=(35+b*7+22)+'px';
-   document.getElementById('towerModel').dataset.state=ratio>=1?'tip':ratio>=0.55?'watch':'safe';
+   document.getElementById('towerModel').dataset.state=ratio>=1?'tip':ratio>=0.55?'watch':'safe';document.querySelector('.tower-readout').dataset.state=ratio>=1?'tip':ratio>=0.55?'watch':'safe';
   }
   [height,base,wind].forEach(el=>el.addEventListener('input',updateTower));updateTower();
   document.getElementById('towerNext').addEventListener('click',()=>next(3));
@@ -120,8 +120,8 @@ function renderTowerMission(){
  if(step===3){
   missionContent.innerHTML=['<h2>Где находится центр тяжести?</h2><p class="mission-copy">Представь, что вес всей башни собран в одной условной точке.</p>',
   '<div class="engineering-note tower-concept"><span class="engineering-tag">ИНЖЕНЕРНОЕ ПОНЯТИЕ 01</span><h3>Центр тяжести</h3><p>Это условная точка, в которой для простых задач можно представить вес всего сооружения. Чем выше расположен центр тяжести, тем легче некоторым воздействиям наклонить конструкцию.</p><div class="center-demo"><div class="center-building"><i></i><i></i><i></i><b></b><span></span></div><div class="center-line"></div><div class="center-ground"></div><small>точка — центр тяжести · линия — направление силы тяжести</small></div></div>',
-  '<div class="engineering-note tower-concept tower-concept-blue"><span class="engineering-tag">ИНЖЕНЕРНОЕ ПОНЯТИЕ 02</span><h3>Площадь опоры</h3><p>Пока проекция центра тяжести находится внутри площади опоры, башня может сохранять равновесие. Если она выходит за край, возникает риск опрокидывания.</p><div class="support-area-demo"><div class="support-area-base"></div><div class="support-area-dot inside"></div><div class="support-area-dot outside"></div><span>ВНУТРИ — ЕСТЬ РАВНОВЕСИЕ</span><span>ЗА КРАЕМ — ОПРОКИДЫВАНИЕ</span></div></div>',
-  note('Инженер: «Шире основание — больше запас до края!»','Но одной ширины недостаточно: важны также масса, форма, крепления и условия воздействия.'),
+  '<div class="engineering-note tower-concept tower-concept-blue"><span class="engineering-tag">ИНЖЕНЕРНОЕ ПОНЯТИЕ 02</span><h3>Площадь опоры</h3><p>В простом случае, когда действует только сила тяжести, её вертикальная проекция должна оставаться внутри площади опоры. При ветре инженер дополнительно учитывает опрокидывающий момент.</p><div class="support-area-demo"><div class="support-area-base"></div><div class="support-area-dot inside"></div><div class="support-area-dot outside"></div><span>ВНУТРИ — ЕСТЬ РАВНОВЕСИЕ</span><span>ЗА КРАЕМ — ОПРОКИДЫВАНИЕ</span></div></div>',
+  note('Инженер: «Шире основание — больше запас до края!»','Равновесие — когда силы и их повороты не заставляют башню двигаться или опрокидываться. Но одной ширины недостаточно: важны масса, форма, крепления и условия воздействия.'),
   '<button class="button button-primary" id="towerNext">Перейти к проекту <span>→</span></button>'].join('');
   document.getElementById('towerNext').addEventListener('click',()=>next(4));
  }
