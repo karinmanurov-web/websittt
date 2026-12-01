@@ -302,3 +302,39 @@ em{font-style:normal}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* Интерактивная инженерная лаборатория миссии №001 */
+.mission-callout,.solution-plan{display:grid;gap:7px;background:var(--yellow-soft);border:var(--border);border-radius:16px;padding:17px 19px;margin:20px 0 25px}
+.mission-callout>span,.solution-plan>span,.season-heading>span{font-size:10px;font-weight:900;letter-spacing:.1em}
+.mission-callout>b,.solution-plan>b{font-size:15px;line-height:1.55}
+.solution-plan{background:var(--grass-soft)}
+.solution-plan p{font-size:13px;line-height:1.6;margin:0;color:var(--text)}
+.road-lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(210px,.85fr);gap:14px;margin:22px 0}
+.road-cross-section{display:grid;grid-template-rows:48px 45px 48px minmax(76px,1fr);min-height:220px;border:var(--border);border-radius:16px;overflow:hidden;background:#d4bd91;position:relative}
+.road-layer{position:relative;border:0;border-bottom:2px solid var(--ink);font:800 13px Rubik;color:var(--ink);text-align:left;padding:7px 12px 7px 49px;cursor:pointer;transition:filter .15s,box-shadow .15s}
+.road-layer span{position:absolute;left:12px;top:50%;translate:0 -50%;width:26px;height:26px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:#fff;font-size:10px}
+.road-layer.active{box-shadow:inset 0 0 0 5px var(--yellow);filter:saturate(1.15)}
+.layer-asphalt{background:repeating-linear-gradient(0deg,#5b5e69,#5b5e69 8px,#70727a 9px,#70727a 12px);color:#fff}
+.layer-base{background:repeating-linear-gradient(135deg,#d9bd8c,#d9bd8c 9px,#c9a978 10px,#c9a978 16px)}
+.layer-subbase{background:repeating-linear-gradient(45deg,#e7d6a8,#e7d6a8 7px,#d8c393 8px,#d8c393 14px)}
+.layer-soil{background:repeating-linear-gradient(0deg,#a77e59,#a77e59 7px,#ba9067 8px,#ba9067 14px);color:#fff;border:0}
+.layer-water{position:absolute;bottom:15px;right:13px;display:flex;gap:7px;pointer-events:none}
+.layer-water i{width:7px;height:7px;border-radius:50%;background:#8cdaed;box-shadow:0 0 0 3px #d8f6fb88}
+.layer-info{border:var(--border);border-radius:16px;padding:16px;background:var(--blue-soft);align-self:stretch}
+.layer-info b{font-size:14px;line-height:1.4}
+.layer-info p{font-size:13px;line-height:1.6;margin:8px 0 0;color:var(--text)}
+.season-lab{border:var(--border);border-radius:16px;padding:17px;margin:20px 0;background:#f8f6ed}
+.season-heading{display:grid;gap:6px}
+.season-heading>span{color:#7a735f}
+.season-heading>b{font-size:15px}
+.season-buttons{display:flex;gap:8px;margin:14px 0}
+.season-button{border:2px solid var(--ink);border-radius:99px;background:#fff;padding:8px 15px;font:700 12px Rubik;cursor:pointer}
+.season-button.active{background:var(--yellow);box-shadow:0 3px 0 var(--ink)}
+.season-result{background:#fff;border:2px dashed #9ca8a0;border-radius:12px;padding:13px;font-size:13px;line-height:1.65;min-height:72px}
+.field-report{background:#fff8df;border:2px solid var(--ink);border-radius:15px;padding:17px 20px;margin:20px 0}
+.report-stamp{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.1em;border:2px solid var(--orange);color:#a54e12;padding:5px 8px;rotate:-2deg}
+.field-report ul{padding-left:20px;margin:15px 0 0}
+.field-report li{font-size:13px;line-height:1.65;margin:8px 0}
+.mission-complete-mark{width:62px;height:62px;border:var(--border);border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:30px;box-shadow:0 4px 0 var(--ink)}
+@media(max-width:700px){.road-lab{grid-template-columns:1fr}.road-cross-section{min-height:205px}.layer-info{min-height:120px}.season-buttons{flex-wrap:wrap}.field-report{padding:14px}.mission-callout>b,.solution-plan>b{font-size:14px}}
