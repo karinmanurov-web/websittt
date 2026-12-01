@@ -94,6 +94,44 @@ function renderMission(){
    spring:'При оттаивании лёд превращается в воду. Грунт может стать переувлажнённым и временно потерять часть прочности; транспортная нагрузка усиливает повреждения.'
   };
   missionContent.querySelectorAll('[data-season]').forEach(function(btn){btn.addEventListener('click',function(){missionContent.querySelectorAll('[data-season]').forEach(function(x){x.classList.toggle('active',x===btn);});document.getElementById('seasonResult').textContent=seasons[btn.dataset.season];});});
+  // Упрощённая учебная модель: не является инженерным расчётом.
+  const simulatorMarkup = [
+   '<div class="heave-simulator">',
+   '<div class="simulator-heading"><span>ИНЖЕНЕРНАЯ ЛАБОРАТОРИЯ</span><b>Поиграй с условиями морозного пучения</b><p>Меняй параметры и смотри, как меняется условный риск в этой учебной модели.</p></div>',
+   '<div class="simulator-controls">',
+   '<label class="sim-control"><span><b>Доступная вода</b><output id="waterValue">60%</output></span><input id="waterSlider" type="range" min="0" max="100" step="5" value="60"><small>Насколько много воды может поступать к зоне промерзания.</small></label>',
+   '<label class="sim-control"><span><b>Глубина промерзания</b><output id="frostValue">65%</output></span><input id="frostSlider" type="range" min="0" max="100" step="5" value="65"><small>Насколько глубоко фронт промерзания проникает в рассматриваемый слой.</small></label>',
+   '<label class="sim-control"><span><b>Тип грунта</b></span><select id="soilSelect"><option value="0.2">Песок с хорошим дренированием</option><option value="0.65" selected>Пылеватый суглинок</option><option value="0.9">Сильно морозочувствительный грунт</option></select><small>Условная восприимчивость грунта к морозному пучению.</small></label>',
+   '</div>',
+   '<div class="simulator-visual"><div class="sim-ground" id="simGround"><div class="sim-surface"></div><div class="sim-frozen" id="simFrozen"></div><div class="sim-front" id="simFront"><span>Фронт промерзания</span></div><div class="sim-ice" id="simIce"></div><div class="sim-water" id="simWater"></div><div class="sim-roots">ГРУНТ</div></div><div class="sim-readout"><span>УСЛОВНЫЙ ИНДИКАТОР</span><b id="riskValue">Средний риск</b><div class="risk-track"><i id="riskBar"></i></div><p id="riskExplanation">Вода и промерзание могут сочетаться с восприимчивым грунтом. Изучи, как меняется показатель при изменении условий.</p></div></div>',
+   '<div class="simulator-footnote">Модель условная: показатель не является вероятностью, нормативной оценкой или прогнозом деформаций. В реальности нужны характеристики грунта, влажность, температура, геология, конструкция дороги и расчёты.</div>',
+   '</div>'
+  ].join('');
+  const seasonLab = missionContent.querySelector('.season-lab');
+  if (seasonLab) seasonLab.insertAdjacentHTML('afterend', simulatorMarkup);
+  function updateHeaveModel() {
+   const water = Number(document.getElementById('waterSlider').value);
+   const frost = Number(document.getElementById('frostSlider').value);
+   const soilFactor = Number(document.getElementById('soilSelect').value);
+   const score = Math.round(water * frost * soilFactor / 100);
+   const level = score < 15 ? ['Низкий условный риск','При таких настройках одно или несколько необходимых условий выражены слабо. Это снижает риск в модели, но не доказывает безопасность реального участка.'] : score < 40 ? ['Умеренный условный риск','Некоторые условия сочетаются. Для оценки участка важно проверить свойства грунта, влагу и глубину промерзания.'] : score < 65 ? ['Повышенный условный риск','Сочетание доступной воды, промерзания и восприимчивого грунта становится заметным.'] : ['Высокий условный риск','В модели все три фактора выражены сильно. В реальности это повод для подробных изысканий и расчётов, а не готовый диагноз.'];
+   document.getElementById('waterValue').textContent = water + '%';
+   document.getElementById('frostValue').textContent = frost + '%';
+   document.getElementById('riskValue').textContent = level[0];
+   document.getElementById('riskExplanation').textContent = level[1];
+   document.getElementById('riskBar').style.width = score + '%';
+   document.getElementById('simFrozen').style.height = frost + '%';
+   document.getElementById('simFront').style.top = (100 - frost) + '%';
+   document.getElementById('simWater').style.opacity = String(0.12 + water / 120);
+   document.getElementById('simIce').style.opacity = String(Math.min(1, water / 100 * frost / 100 * soilFactor * 2.2));
+   document.getElementById('simIce').style.width = Math.max(4, score) + '%';
+   document.getElementById('simGround').dataset.risk = score < 15 ? 'low' : score < 40 ? 'medium' : score < 65 ? 'high' : 'very-high';
+  }
+  ['waterSlider','frostSlider','soilSelect'].forEach(function(id) {
+   document.getElementById(id).addEventListener('input',updateHeaveModel);
+   document.getElementById(id).addEventListener('change',updateHeaveModel);
+  });
+  updateHeaveModel();
   document.getElementById('missionNext').addEventListener('click',function(){goMissionStep(3);});
  }
  if(step===3){
