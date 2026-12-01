@@ -560,3 +560,29 @@ em{font-style:normal}
 @keyframes quake-building{0%,100%{transform:rotate(var(--quake-left,-2deg))}50%{transform:rotate(var(--quake-right,2deg))}}
 @keyframes quake-ground{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
 @media(max-width:700px){.quake-controls,.quake-model-wrap{grid-template-columns:1fr}.quake-model{height:205px}.quake-readout{min-height:120px}.quake-frequency-demo{grid-template-columns:1fr}.quake-frequency-bars{justify-content:center}}
+
+/* FIELD CASE 005 — лаборатория материалов */
+.materials-scene{height:190px;position:relative;display:flex;align-items:flex-end;justify-content:space-evenly;gap:12px;padding:20px 12px 35px;margin:18px 0;border:var(--border);border-radius:16px;background:linear-gradient(#c9e9f8 0 70%,#e8d8b8 70%)}
+.material-sample{display:grid;place-items:center;width:25%;height:65px;border:3px solid var(--ink);border-radius:8px 8px 3px 3px;font-size:10px;font-weight:900;box-shadow:0 5px 0 #0002}
+.sample-rubber{background:#ff9b72;transform:skewY(5deg)}.sample-metal{background:linear-gradient(90deg,#9aa9b7,#e2e8ed,#8d9ba8)}.sample-ceramic{background:#fff8e9;border-radius:4px}
+.material-force{position:absolute;top:15px;left:0;right:0;text-align:center;font-size:12px;font-weight:900;color:var(--navy)}
+.materials-lab{display:grid;gap:13px;margin:18px 0;padding:14px;border:var(--border);border-radius:17px;background:#fff}
+.materials-controls{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.materials-controls label{display:grid;gap:8px;padding:11px;border:2px solid #e6dfce;border-radius:12px;background:#fffdf6}
+.materials-controls label b{font-size:12px}.materials-controls output{font-size:13px;font-weight:900;color:#79510b}
+.materials-controls input{width:100%;accent-color:var(--orange)}.materials-controls select{width:100%;padding:9px;border:2px solid var(--ink);border-radius:9px;background:#fff;font:600 12px Rubik}
+.materials-test-area{height:190px;position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:12px;background:linear-gradient(#d6effb 0 78%,#e8d8b8 78%)}
+.materials-platen{position:absolute;top:24px;left:35%;width:30%;height:12px;border:2px solid var(--ink);background:#aeb9c4;border-radius:4px}
+.materials-specimen{position:absolute;z-index:2;bottom:22%;left:42%;width:16%;height:68px;border:3px solid var(--ink);background:#ff9b72;transform:skewX(var(--sample-bend,0deg)) scaleY(var(--sample-squash,1));transform-origin:bottom center;transition:transform .2s,background .2s,border-radius .2s}
+.materials-specimen[data-material="steel"]{background:linear-gradient(90deg,#8796a3,#e1e8ee,#8796a3);border-radius:2px}
+.materials-specimen[data-material="wood"]{background:repeating-linear-gradient(90deg,#c58a4d,#c58a4d 8px,#e2b778 9px,#e2b778 13px)}
+.materials-specimen[data-material="ceramic"]{background:#fff8e9;border-radius:3px}
+.materials-specimen[data-failed="true"]{background:repeating-linear-gradient(135deg,#fff,#fff 7px,#e65b48 8px,#e65b48 10px);clip-path:polygon(0 0,48% 0,40% 42%,60% 55%,45% 100%,0 100%)}
+.materials-base{position:absolute;bottom:18%;left:30%;right:30%;height:12px;border:2px solid var(--ink);background:#b6a48b}
+.materials-arrows{position:absolute;top:4px;left:0;right:0;text-align:center;font-size:20px;font-weight:900;color:var(--orange)}
+.materials-readout{padding:12px;border:2px solid var(--ink);border-radius:12px;background:var(--blue-soft)}
+.materials-readout b{font-size:14px}.materials-readout p{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--text)}
+.materials-readout[data-state="warning"]{background:#ffd9bb}
+.materials-task{padding:14px;border:var(--border);border-radius:15px;background:#fff8e9}
+.materials-task>p{margin:6px 0 12px;font-size:12px;color:var(--text)}
+@media(max-width:700px){.materials-controls{grid-template-columns:1fr}.materials-scene{height:165px}.materials-test-area{height:175px}}
