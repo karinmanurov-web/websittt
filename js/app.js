@@ -45,7 +45,7 @@ let activeMission='road';
 let bridgeState={step:0,answers:{},completed:false};
 try{const savedBridge=JSON.parse(localStorage.getItem('academy-mission-002-state')||'null');if(savedBridge&&Number.isInteger(savedBridge.step)&&savedBridge.step>=0&&savedBridge.step<=6)bridgeState={...bridgeState,...savedBridge,answers:savedBridge.answers||{}};}catch(error){console.warn('Не удалось восстановить прогресс миссии 002',error);}
 function saveBridge(){try{localStorage.setItem('academy-mission-002-state',JSON.stringify(bridgeState));}catch(error){console.warn('Не удалось сохранить прогресс моста',error);}}
-function switchMission(which){activeMission=which;document.querySelectorAll('.mission-pick').forEach(x=>x.classList.toggle('active',x.dataset.mission===which));const bridge=which==='bridge';document.getElementById('sidebarCase').textContent=bridge?'002':'001';document.getElementById('sidebarTitle').textContent=bridge?'Сможет ли мост выдержать грузовик?':'Весеннее разрушение дороги';document.getElementById('sidebarDescription').textContent=bridge?'На старом мосту заметно прогибается пролёт, когда рядом оказывается тяжёлый грузовик.':'На загородной дороге после зимы появились трещины, просадки и выбоины.';document.getElementById('sidebarTime').textContent=bridge?'◷ 8–12 мин':'◷ 10–15 мин';document.getElementById('sidebarTopic').textContent=bridge?'⌖ Механика':'⌖ Геотехника';renderMission();}
+function switchMission(which){activeMission=which;document.querySelectorAll('.mission-pick').forEach(x=>x.classList.toggle('active',x.dataset.mission===which));const bridge=which==='bridge',tower=which==='tower';document.getElementById('sidebarCase').textContent=tower?'003':bridge?'002':'001';document.getElementById('sidebarTitle').textContent=tower?'Почему башня не падает?':bridge?'Сможет ли мост выдержать грузовик?':'Весеннее разрушение дороги';document.getElementById('sidebarDescription').textContent=tower?'Исследуй, как высота, ширина основания и боковой ветер влияют на устойчивость башни.':bridge?'На старом мосту заметно прогибается пролёт, когда рядом оказывается тяжёлый грузовик.':'На загородной дороге после зимы появились трещины, просадки и выбоины.';document.getElementById('sidebarTime').textContent=tower?'◷ 8–12 мин':bridge?'◷ 8–12 мин':'◷ 10–15 мин';document.getElementById('sidebarTopic').textContent=tower?'⌖ Статика':bridge?'⌖ Механика':'⌖ Геотехника';renderMission();}
 document.querySelectorAll('.mission-pick').forEach(x=>x.addEventListener('click',()=>switchMission(x.dataset.mission)));
 function renderBridgeMission(){
  const step=bridgeState.step;const labels=['ЭТАП 01 / СИТУАЦИЯ','ЭТАП 02 / ГИПОТЕЗА','ЭТАП 03 / ЭКСПЕРИМЕНТ','ЭТАП 04 / ДАННЫЕ','ЭТАП 05 / РЕШЕНИЕ','ЭТАП 06 / ВЫВОД','МИССИЯ ЗАВЕРШЕНА'];const progress=[0,18,38,58,78,92,100];stepLabel.textContent=labels[step];updateProgress(progress[step]);
@@ -58,7 +58,103 @@ function renderBridgeMission(){
  if(step===5){const solution=bridgeState.answers.solution;const messages={close:['Ограничение движения — первый важный шаг.','Нужно не допускать на мост транспорт, для которого он не предназначен. Затем следует проверить состояние сооружения и актуальность ограничений.'],inspect:['Верный инженерный подход!','Сначала ограничивают опасную нагрузку, затем проводят обследование и расчёт. Усиление или перестройку выбирают только по их результатам.'],plank:['Одной доски недостаточно.','Дополнительный материал не гарантирует прочность. Важно понять, как нагрузка передаётся через весь мост — от пролёта к опорам и основанию.'],ignore:['Игнорировать проблему опасно.','Мост не рассчитан на грузовики. Движение нужно ограничить и организовать обследование.']};const msg=messages[solution]||messages.inspect;missionContent.innerHTML=['<h2>'+msg[0]+'</h2>','<div class="mission-feedback">'+msg[1]+'</div>','<div class="solution-plan"><span>ЗАПОМНИ</span><b>Нагрузка → пролёт → опоры → основание</b><p>Прочность моста зависит не от одной детали. Вся конструкция должна безопасно передавать нагрузку на грунт.</p></div>','<div class="engineering-note engineering-note-small"><span class="engineering-tag">ИНЖЕНЕРНОЕ ПОНЯТИЕ 02</span><h3>Опорная реакция — ответ опоры</h3><p>Балка давит на опоры вниз, а опоры действуют на балку вверх. Эта ответная сила называется <b>опорной реакцией</b>.</p><div class="support-reaction" aria-label="Балка давит вниз на опоры, опоры действуют вверх"><span>↓ нагрузка</span><div class="reaction-beam"></div><div class="reaction-piers"><i>↑</i><i>↑</i></div><small>ответ опор</small></div></div>',note('Инженер: «Сначала безопасность, потом проект!»','Нельзя проверять настоящий мост грузовиком ради эксперимента. Для этого нужны расчёты и специальные испытания.'),'<button class="button button-primary" id="bridgeFinish">Завершить миссию <span>✓</span></button>'].join('');document.getElementById('bridgeFinish').addEventListener('click',()=>{bridgeState.completed=true;bridgeState.step=6;saveBridge();renderBridgeMission();});}
  if(step===6){missionContent.innerHTML=['<div class="mission-complete-mark">★</div><h2>Мост исследован!</h2><p class="mission-copy">Ты сравнил нагрузку с назначением сооружения, изучил конструкцию и выбрал безопасные действия.</p>','<div class="mission-callout"><span>ДОСЬЕ №002 ЗАКРЫТО</span><b>Теперь ты знаешь: мост должен передавать нагрузку через пролёт и опоры к основанию.</b></div>','<button class="button button-primary" id="bridgeRestart">Пройти миссию заново <span>↻</span></button>'].join('');document.getElementById('bridgeRestart').addEventListener('click',()=>{bridgeState={step:0,answers:{},completed:false};saveBridge();renderBridgeMission();});}
 }
+
+let towerState={step:0,answers:{},completed:false};
+try{const savedTower=JSON.parse(localStorage.getItem('academy-mission-003-state')||'null');if(savedTower&&Number.isInteger(savedTower.step)&&savedTower.step>=0&&savedTower.step<=6)towerState={...towerState,...savedTower,answers:savedTower.answers||{}};}catch(error){console.warn('Не удалось восстановить прогресс миссии 003',error);}
+function saveTower(){try{localStorage.setItem('academy-mission-003-state',JSON.stringify(towerState));}catch(error){console.warn('Не удалось сохранить прогресс башни',error);}}
+function renderTowerMission(){
+ const step=towerState.step;
+ const labels=['ЭТАП 01 / СИТУАЦИЯ','ЭТАП 02 / ГИПОТЕЗА','ЭТАП 03 / ЭКСПЕРИМЕНТ','ЭТАП 04 / ПОНЯТИЕ','ЭТАП 05 / РЕШЕНИЕ','ЭТАП 06 / ВЫВОД','МИССИЯ ЗАВЕРШЕНА'];
+ const progress=[0,18,38,58,78,92,100];
+ stepLabel.textContent=labels[step];updateProgress(progress[step]);
+ const next=n=>{towerState.step=n;saveTower();renderTowerMission();};
+ if(step===0){
+  missionContent.innerHTML=['<h2>Башня качается!</h2><p class="mission-copy">На смотровой площадке поднялся сильный ветер. Высокая башня заметно раскачивается, а рядом стоит маленькая устойчивая башенка.</p>',
+  '<div class="tower-scene"><div class="tower-cloud"></div><div class="tower-wind">〰 〰 〰</div><div class="tower-ground"></div><div class="scene-tower tall"><i></i><i></i><i></i><b></b></div><div class="scene-tower short"><i></i><i></i><b></b></div></div>',
+  note('Строитель: «Может, просто сделать башню потяжелее?»','Инженер предлагает сначала выяснить, от чего зависит устойчивость.'),
+  '<div class="mission-callout"><span>ТВОЯ МИССИЯ</span><b>Найти способ защитить башню от опрокидывания.</b></div>',
+  '<button class="button button-primary" id="towerNext">Начать исследование <span>→</span></button>'].join('');
+  document.getElementById('towerNext').addEventListener('click',()=>next(1));
+ }
+ if(step===1){
+  missionContent.innerHTML=['<h2>Почему одна башня устойчивее?</h2>',note('Инженер: «Что может повлиять на устойчивость?»','Выбери гипотезу. Можно подумать о нескольких причинах.'),
+  '<div class="choice-list">',
+  option('towerHypothesis','base','Ширина основания','Широкая опора может лучше сопротивляться опрокидыванию.','radio',towerState.answers.hypothesis==='base'),
+  option('towerHypothesis','height','Высота и распределение веса','Высокая башня может сильнее реагировать на боковой ветер.','radio',towerState.answers.hypothesis==='height'),
+  option('towerHypothesis','wind','Боковой ветер','Ветер толкает башню в сторону.','radio',towerState.answers.hypothesis==='wind'),
+  option('towerHypothesis','color','Цвет стен','Цвет не определяет устойчивость конструкции.','radio',towerState.answers.hypothesis==='color'),
+  '</div><div id="towerHypothesisFeedback"></div><button class="button button-primary" id="towerHypothesisCheck">Проверить версию <span>→</span></button>'].join('');
+  bindOptions('towerHypothesis');
+  document.getElementById('towerHypothesisCheck').addEventListener('click',()=>{const v=missionContent.querySelector('input[name="towerHypothesis"]:checked');if(!v)return feedback('towerHypothesisFeedback','Сначала выбери гипотезу.',true);towerState.answers.hypothesis=v.value;next(2);});
+ }
+ if(step===2){
+  missionContent.innerHTML=['<h2>Испытай башню ветром</h2><p class="mission-copy">Меняй параметры и смотри, когда башне становится труднее сохранять равновесие.</p>',
+  '<div class="tower-lab"><div class="tower-controls">',
+  '<label class="tower-control"><b>Высота башни</b><output id="towerHeightValue">3 уровня</output><input id="towerHeight" type="range" min="1" max="5" value="3"></label>',
+  '<label class="tower-control"><b>Ширина основания</b><output id="towerBaseValue">3 деления</output><input id="towerBase" type="range" min="1" max="5" value="3"></label>',
+  '<label class="tower-control tower-control-wide"><b>Сила бокового ветра</b><output id="towerWindValue">20%</output><input id="towerWind" type="range" min="0" max="100" step="5" value="20"></label>',
+  '</div><div class="tower-model-wrap"><div class="tower-model" id="towerModel"><div class="tower-wind-lines">〰 〰 〰</div><div class="tower-structure"><i></i><i></i><i></i><i></i><b></b><span id="towerCenter" class="tower-center"></span><span class="tower-plumb"></span></div><div class="tower-footprint" id="towerFootprint"></div><div class="tower-groundline"></div></div><div class="tower-readout"><span>УСТОЙЧИВОСТЬ МОДЕЛИ</span><b id="towerStatus">Устойчиво</b><div class="risk-track"><i id="towerRiskFill"></i></div><p id="towerExplanation">Попробуй увеличить ветер или высоту башни.</p></div></div></div>',
+  '<p class="simulator-footnote">Это упрощённый учебный эксперимент. Он показывает общую идею опрокидывания, но не рассчитывает настоящие здания: в реальности важны масса, форма, жёсткость, грунт, крепления и характер ветра.</p>',
+  '<button class="button button-primary" id="towerNext">Узнать секрет устойчивости <span>→</span></button>'].join('');
+  const height=document.getElementById('towerHeight'),base=document.getElementById('towerBase'),wind=document.getElementById('towerWind');
+  function updateTower(){
+   const h=Number(height.value),b=Number(base.value),w=Number(wind.value);
+   const demand=w*h*0.72,capacity=b*18,ratio=demand/Math.max(1,capacity);
+   const level=ratio<0.55?['Устойчива','В этой модели башня сохраняет равновесие.']:ratio<1?['Запас уменьшается','Башня сильнее наклоняется, но проекция её центра тяжести пока остаётся над основанием.']:['Риск опрокидывания','В этой модели ветер создаёт сильный опрокидывающий эффект.'];
+   const lean=Math.min(12,ratio*5.2);
+   document.getElementById('towerHeightValue').textContent=h+' уровня';
+   document.getElementById('towerBaseValue').textContent=b+' деления';
+   document.getElementById('towerWindValue').textContent=w+'%';
+   document.getElementById('towerStatus').textContent=level[0];
+   document.getElementById('towerExplanation').textContent=level[1];
+   document.getElementById('towerRiskFill').style.width=Math.min(100,ratio*65)+'%';
+   document.getElementById('towerModel').style.setProperty('--tower-lean',lean+'deg');
+   document.getElementById('towerModel').style.setProperty('--tower-width',(35+b*7)+'px');
+   document.getElementById('towerCenter').style.left=(50+Math.min(28,ratio*10))+'%';
+   document.getElementById('towerFootprint').style.width=(35+b*7+22)+'px';
+   document.getElementById('towerModel').dataset.state=ratio>=1?'tip':ratio>=0.55?'watch':'safe';
+  }
+  [height,base,wind].forEach(el=>el.addEventListener('input',updateTower));updateTower();
+  document.getElementById('towerNext').addEventListener('click',()=>next(3));
+ }
+ if(step===3){
+  missionContent.innerHTML=['<h2>Где находится центр тяжести?</h2><p class="mission-copy">Представь, что вес всей башни собран в одной условной точке.</p>',
+  '<div class="engineering-note tower-concept"><span class="engineering-tag">ИНЖЕНЕРНОЕ ПОНЯТИЕ 01</span><h3>Центр тяжести</h3><p>Это условная точка, в которой для простых задач можно представить вес всего сооружения. Чем выше расположен центр тяжести, тем легче некоторым воздействиям наклонить конструкцию.</p><div class="center-demo"><div class="center-building"><i></i><i></i><i></i><b></b><span></span></div><div class="center-line"></div><div class="center-ground"></div><small>точка — центр тяжести · линия — направление силы тяжести</small></div></div>',
+  '<div class="engineering-note tower-concept tower-concept-blue"><span class="engineering-tag">ИНЖЕНЕРНОЕ ПОНЯТИЕ 02</span><h3>Площадь опоры</h3><p>Пока проекция центра тяжести находится внутри площади опоры, башня может сохранять равновесие. Если она выходит за край, возникает риск опрокидывания.</p><div class="support-area-demo"><div class="support-area-base"></div><div class="support-area-dot inside"></div><div class="support-area-dot outside"></div><span>ВНУТРИ — ЕСТЬ РАВНОВЕСИЕ</span><span>ЗА КРАЕМ — ОПРОКИДЫВАНИЕ</span></div></div>',
+  note('Инженер: «Шире основание — больше запас до края!»','Но одной ширины недостаточно: важны также масса, форма, крепления и условия воздействия.'),
+  '<button class="button button-primary" id="towerNext">Перейти к проекту <span>→</span></button>'].join('');
+  document.getElementById('towerNext').addEventListener('click',()=>next(4));
+ }
+ if(step===4){
+  missionContent.innerHTML=['<h2>Как укрепить башню?</h2>',note('Строитель: «А если надстроить ещё пять этажей?»','Выбери два решения, которые помогут сделать башню устойчивее в нашей задаче.'),
+  '<div class="choice-list">',
+  option('towerSolution','base','Расширить основание','Увеличить площадь опоры.','checkbox',towerState.answers.solutions?.includes('base')),
+  option('towerSolution','lower','Опустить тяжёлое оборудование ниже','Понизить центр тяжести.','checkbox',towerState.answers.solutions?.includes('lower')),
+  option('towerSolution','anchor','Добавить рассчитанные связи и крепления','Они могут помочь сопротивляться боковым воздействиям.','checkbox',towerState.answers.solutions?.includes('anchor')),
+  option('towerSolution','height','Сделать башню ещё выше','Это увеличит воздействие ветра на сооружение.','checkbox',towerState.answers.solutions?.includes('height')),
+  '</div><div id="towerSolutionFeedback"></div><button class="button button-primary" id="towerSolutionCheck">Проверить проект <span>→</span></button>'].join('');
+  bindOptions('towerSolution','checkbox');
+  document.getElementById('towerSolutionCheck').addEventListener('click',()=>{const vals=[...missionContent.querySelectorAll('input[name="towerSolution"]:checked')].map(x=>x.value);towerState.answers.solutions=vals;if(!vals.includes('base')||!vals.includes('lower')||vals.includes('height')){saveTower();return feedback('towerSolutionFeedback','Подсказка: расширение основания и понижение центра тяжести повышают устойчивость. Крепления тоже могут помочь, если их правильно рассчитать.',true);}next(5);});
+ }
+ if(step===5){
+  const solutions=towerState.answers.solutions||[];
+  const messages=solutions.includes('anchor')?['Хороший инженерный план!','Широкая площадь опоры и низкое расположение тяжёлых частей помогают противостоять опрокидыванию. Рассчитанные связи и крепления могут дополнительно передавать боковые усилия.']:['Башня стала устойчивее!','Широкая площадь опоры и низкое расположение тяжёлых частей помогают противостоять опрокидыванию. В реальном проекте ещё проверяют прочность, жёсткость, фундамент и ветер.'];
+  missionContent.innerHTML=['<h2>'+messages[0]+'</h2>','<div class="mission-feedback">'+messages[1]+'</div>',
+  '<div class="solution-plan"><span>ЗАПОМНИ</span><b>Центр тяжести + площадь опоры + внешнее воздействие</b><p>Устойчивость — это способность сохранять равновесие. Широкая опора и низкий центр тяжести часто увеличивают запас устойчивости.</p></div>',
+  note('Инженер: «Проверяем не только высоту, но и то, куда может сместиться центр тяжести»','Настоящие башни проектируют с расчётом ветра, основания, материалов и соединений.'),
+  '<button class="button button-primary" id="towerFinish">Завершить миссию <span>✓</span></button>'].join('');
+  document.getElementById('towerFinish').addEventListener('click',()=>{towerState.completed=true;towerState.step=6;saveTower();renderTowerMission();});
+ }
+ if(step===6){
+  missionContent.innerHTML=['<div class="mission-complete-mark">★</div><h2>Башня устойчива!</h2><p class="mission-copy">Ты исследовал влияние высоты, основания и ветра, а затем выбрал способы повысить устойчивость.</p>',
+  '<div class="mission-callout"><span>ДОСЬЕ №003 ЗАКРЫТО</span><b>Теперь ты знаешь: важно, где находится центр тяжести и остаётся ли его проекция над площадью опоры.</b></div>',
+  '<button class="button button-primary" id="towerRestart">Пройти миссию заново <span>↻</span></button>'].join('');
+  document.getElementById('towerRestart').addEventListener('click',()=>{towerState={step:0,answers:{},completed:false};saveTower();renderTowerMission();});
+ }
+}
+
 function renderMission(){
+ if(activeMission==='tower'){renderTowerMission();return;}
  if(activeMission==='bridge'){renderBridgeMission();return;}
  const step=missionState.step;
  const labels=['ЭТАП 01 / СИТУАЦИЯ','ЭТАП 02 / ГИПОТЕЗА','ЭТАП 03 / ИССЛЕДОВАНИЕ','ЭТАП 04 / ДИАГНОСТИКА','ЭТАП 05 / РЕШЕНИЕ','ЭТАП 06 / ПРОВЕРКА','МИССИЯ ЗАВЕРШЕНА'];
