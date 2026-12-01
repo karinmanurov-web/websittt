@@ -104,7 +104,13 @@ function renderMission(){
    '<label class="sim-control"><span><b>Тип грунта</b></span><select id="soilSelect"><option value="0.2">Песок с хорошим дренированием</option><option value="0.65" selected>Пылеватый суглинок</option><option value="0.9">Сильно морозочувствительный грунт</option></select><small>Условная восприимчивость грунта к морозному пучению.</small></label>',
    '</div>',
    '<div class="simulator-visual"><div class="sim-ground" id="simGround"><div class="sim-surface"></div><div class="sim-frozen" id="simFrozen"></div><div class="sim-front" id="simFront"><span>Фронт промерзания</span></div><div class="sim-ice" id="simIce"></div><div class="sim-water" id="simWater"></div><div class="sim-roots">ГРУНТ</div></div><div class="sim-readout"><span>УСЛОВНЫЙ ИНДИКАТОР</span><b id="riskValue">Средний риск</b><div class="risk-track"><i id="riskBar"></i></div><p id="riskExplanation">Вода и промерзание могут сочетаться с восприимчивым грунтом. Изучи, как меняется показатель при изменении условий.</p></div></div>',
-   '<div class="simulator-footnote">Модель условная: показатель не является вероятностью, нормативной оценкой или прогнозом деформаций. В реальности нужны характеристики грунта, влажность, температура, геология, конструкция дороги и расчёты.</div>',
+   '<div class="sim-interventions"><div class="sim-intervention-heading"><span>ИНЖЕНЕРНЫЙ ВЫЗОВ</span><b>Попробуй изменить условия участка</b><p>Включай меры по одной или вместе. Сравни исходный показатель с условным результатом после вмешательства.</p></div>',
+   '<label class="sim-action"><input type="checkbox" id="reduceWater"><span><b>Уменьшить приток воды</b><small>Условно снизить доступность воды на 35%.</small></span></label>',
+   '<label class="sim-action"><input type="checkbox" id="replaceSoil"><span><b>Заменить проблемный грунт</b><small>В модели заменить его на менее морозочувствительный материал.</small></span></label>',
+   '<label class="sim-action"><input type="checkbox" id="limitFrost"><span><b>Ограничить промерзание</b><small>Условно уменьшить глубину промерзания на 35%.</small></span></label>',
+   '<div class="sim-comparison"><div><span>ИСХОДНОЕ ЗНАЧЕНИЕ</span><b id="baselineRisk">—</b></div><div><span>ПОСЛЕ ВМЕШАТЕЛЬСТВА</span><b id="afterRisk">—</b></div><p id="interventionResult">Пока меры не выбраны. Попробуй включить одно из вмешательств.</p></div>',
+   '<button type="button" class="button button-quiet sim-reset" id="resetInterventions">Сбросить вмешательства</button></div>',
+   '<div class="simulator-footnote">Модель условная: показатель не является вероятностью, нормативной оценкой или прогнозом деформаций. В реальности нужны характеристики грунта, влажность, температура, геология, конструкция дороги и расчёты. Меры требуют проектной проверки: они не всегда применимы по отдельности и могут влиять друг на друга.</div>',
    '</div>'
   ].join('');
   const seasonLab = missionContent.querySelector('.season-lab');
@@ -113,23 +119,41 @@ function renderMission(){
    const water = Number(document.getElementById('waterSlider').value);
    const frost = Number(document.getElementById('frostSlider').value);
    const soilFactor = Number(document.getElementById('soilSelect').value);
-   const score = Math.round(water * frost * soilFactor / 100);
+   const waterAction = document.getElementById('reduceWater').checked;
+   const soilAction = document.getElementById('replaceSoil').checked;
+   const frostAction = document.getElementById('limitFrost').checked;
+   const baseline = Math.round(water * frost * soilFactor / 100);
+   const adjustedWater = waterAction ? water * 0.65 : water;
+   const adjustedFrost = frostAction ? frost * 0.65 : frost;
+   const adjustedSoil = soilAction ? 0.2 : soilFactor;
+   const score = Math.round(adjustedWater * adjustedFrost * adjustedSoil / 100);
    const level = score < 15 ? ['Низкий условный риск','При таких настройках одно или несколько необходимых условий выражены слабо. Это снижает риск в модели, но не доказывает безопасность реального участка.'] : score < 40 ? ['Умеренный условный риск','Некоторые условия сочетаются. Для оценки участка важно проверить свойства грунта, влагу и глубину промерзания.'] : score < 65 ? ['Повышенный условный риск','Сочетание доступной воды, промерзания и восприимчивого грунта становится заметным.'] : ['Высокий условный риск','В модели все три фактора выражены сильно. В реальности это повод для подробных изысканий и расчётов, а не готовый диагноз.'];
    document.getElementById('waterValue').textContent = water + '%';
    document.getElementById('frostValue').textContent = frost + '%';
    document.getElementById('riskValue').textContent = level[0];
    document.getElementById('riskExplanation').textContent = level[1];
    document.getElementById('riskBar').style.width = score + '%';
-   document.getElementById('simFrozen').style.height = frost + '%';
-   document.getElementById('simFront').style.top = (100 - frost) + '%';
-   document.getElementById('simWater').style.opacity = String(0.12 + water / 120);
-   document.getElementById('simIce').style.opacity = String(Math.min(1, water / 100 * frost / 100 * soilFactor * 2.2));
+   document.getElementById('simFrozen').style.height = adjustedFrost + '%';
+   document.getElementById('simFront').style.top = (100 - adjustedFrost) + '%';
+   document.getElementById('simWater').style.opacity = String(0.12 + adjustedWater / 120);
+   document.getElementById('simIce').style.opacity = String(Math.min(1, adjustedWater / 100 * adjustedFrost / 100 * adjustedSoil * 2.2));
    document.getElementById('simIce').style.width = Math.max(4, score) + '%';
    document.getElementById('simGround').dataset.risk = score < 15 ? 'low' : score < 40 ? 'medium' : score < 65 ? 'high' : 'very-high';
+   document.getElementById('baselineRisk').textContent = baseline + ' / 100';
+   document.getElementById('afterRisk').textContent = score + ' / 100';
+   const selected = [waterAction,soilAction,frostAction].filter(Boolean).length;
+   const result = document.getElementById('interventionResult');
+   if (!selected) result.textContent = 'Пока меры не выбраны. Попробуй включить одно из вмешательств.';
+   else if (score < baseline) result.textContent = 'В этой модели показатель уменьшился на ' + (baseline-score) + ' пунктов. Это сравнение учебных сценариев, а не гарантия результата на реальной дороге.';
+   else result.textContent = 'При выбранных настройках показатель не изменился. Попробуй другую комбинацию мер или проверь исходные параметры.';
   }
-  ['waterSlider','frostSlider','soilSelect'].forEach(function(id) {
+  ['waterSlider','frostSlider','soilSelect','reduceWater','replaceSoil','limitFrost'].forEach(function(id) {
    document.getElementById(id).addEventListener('input',updateHeaveModel);
    document.getElementById(id).addEventListener('change',updateHeaveModel);
+  });
+  document.getElementById('resetInterventions').addEventListener('click',function(){
+   ['reduceWater','replaceSoil','limitFrost'].forEach(function(id){document.getElementById(id).checked=false;});
+   updateHeaveModel();
   });
   updateHeaveModel();
   document.getElementById('missionNext').addEventListener('click',function(){goMissionStep(3);});
