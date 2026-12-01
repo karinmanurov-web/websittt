@@ -489,7 +489,7 @@ em{font-style:normal}
 .tower-readout>span{font-size:10px;font-weight:900;letter-spacing:.08em}
 .tower-readout>b{font-size:15px}
 .tower-readout p{margin:0;font-size:12px;line-height:1.5;color:var(--text)}
-.tower-model[data-state="watch"] .tower-readout{background:var(--yellow-soft)}
+.tower-readout[data-state="watch"]{background:var(--yellow-soft)}.tower-readout[data-state="tip"]{background:#ffd9bb}
 .tower-model[data-state="tip"]{background:linear-gradient(#f9e3d2 0 76%,#8cc45f 76%)}
 .tower-concept{background:#fff8e9}
 .tower-concept-blue{background:var(--blue-soft)}
