@@ -45,7 +45,7 @@ let activeMission='road';
 let bridgeState={step:0,answers:{},completed:false};
 try{const savedBridge=JSON.parse(localStorage.getItem('academy-mission-002-state')||'null');if(savedBridge&&Number.isInteger(savedBridge.step)&&savedBridge.step>=0&&savedBridge.step<=6)bridgeState={...bridgeState,...savedBridge,answers:savedBridge.answers||{}};}catch(error){console.warn('Не удалось восстановить прогресс миссии 002',error);}
 function saveBridge(){try{localStorage.setItem('academy-mission-002-state',JSON.stringify(bridgeState));}catch(error){console.warn('Не удалось сохранить прогресс моста',error);}}
-function switchMission(which){activeMission=which;document.querySelectorAll('.mission-pick').forEach(x=>x.classList.toggle('active',x.dataset.mission===which));const bridge=which==='bridge',tower=which==='tower',quake=which==='quake';document.getElementById('sidebarCase').textContent=quake?'004':tower?'003':bridge?'002':'001';document.getElementById('sidebarTitle').textContent=quake?'Почему здания выдерживают землетрясения?':tower?'Почему башня не падает?':bridge?'Сможет ли мост выдержать грузовик?':'Весеннее разрушение дороги';document.getElementById('sidebarDescription').textContent=quake?'Исследуй колебания грунта, резонанс и способы защиты зданий.':tower?'Исследуй, как высота, ширина основания и боковой ветер влияют на устойчивость башни.':bridge?'На старом мосту заметно прогибается пролёт, когда рядом оказывается тяжёлый грузовик.':'На загородной дороге после зимы появились трещины, просадки и выбоины.';document.getElementById('sidebarTime').textContent=quake?'◷ 10–12 мин':tower?'◷ 8–12 мин':bridge?'◷ 8–12 мин':'◷ 10–15 мин';document.getElementById('sidebarTopic').textContent=quake?'⌖ Сейсмостойкость':tower?'⌖ Статика':bridge?'⌖ Механика':'⌖ Геотехника';renderMission();}
+function switchMission(which){activeMission=which;document.querySelectorAll('.mission-pick').forEach(x=>x.classList.toggle('active',x.dataset.mission===which));const bridge=which==='bridge',tower=which==='tower',quake=which==='quake',materials=which==='materials';document.getElementById('sidebarCase').textContent=materials?'005':quake?'004':tower?'003':bridge?'002':'001';document.getElementById('sidebarTitle').textContent=materials?'Почему одни материалы гнутся, а другие ломаются?':quake?'Почему здания выдерживают землетрясения?':tower?'Почему башня не падает?':bridge?'Сможет ли мост выдержать грузовик?':'Весеннее разрушение дороги';document.getElementById('sidebarDescription').textContent=materials?'Сравни свойства материалов и выясни, почему они по-разному реагируют на нагрузку.':quake?'Исследуй колебания грунта, резонанс и способы защиты зданий.':tower?'Исследуй, как высота, ширина основания и боковой ветер влияют на устойчивость башни.':bridge?'На старом мосту заметно прогибается пролёт, когда рядом оказывается тяжёлый грузовик.':'На загородной дороге после зимы появились трещины, просадки и выбоины.';document.getElementById('sidebarTime').textContent=materials?'◷ 8–12 мин':quake?'◷ 10–12 мин':tower?'◷ 8–12 мин':bridge?'◷ 8–12 мин':'◷ 10–15 мин';document.getElementById('sidebarTopic').textContent=materials?'⌖ Материаловедение':quake?'⌖ Сейсмостойкость':tower?'⌖ Статика':bridge?'⌖ Механика':'⌖ Геотехника';renderMission();}
 document.querySelectorAll('.mission-pick').forEach(x=>x.addEventListener('click',()=>switchMission(x.dataset.mission)));
 function renderBridgeMission(){
  const step=bridgeState.step;const labels=['ЭТАП 01 / СИТУАЦИЯ','ЭТАП 02 / ГИПОТЕЗА','ЭТАП 03 / ЭКСПЕРИМЕНТ','ЭТАП 04 / ДАННЫЕ','ЭТАП 05 / РЕШЕНИЕ','ЭТАП 06 / ВЫВОД','МИССИЯ ЗАВЕРШЕНА'];const progress=[0,18,38,58,78,92,100];stepLabel.textContent=labels[step];updateProgress(progress[step]);
@@ -255,7 +255,98 @@ function renderQuakeMission(){
  }
 }
 
+let materialsState={step:0,answers:{},completed:false};
+try{const savedMaterials=JSON.parse(localStorage.getItem('academy-mission-005-state')||'null');if(savedMaterials&&Number.isInteger(savedMaterials.step)&&savedMaterials.step>=0&&savedMaterials.step<=6)materialsState={...materialsState,...savedMaterials,answers:savedMaterials.answers||{}};}catch(error){console.warn('Не удалось восстановить прогресс миссии 005',error);}
+function saveMaterials(){try{localStorage.setItem('academy-mission-005-state',JSON.stringify(materialsState));}catch(error){console.warn('Не удалось сохранить прогресс миссии 005',error);}}
+function renderMaterialsMission(){
+ const step=materialsState.step;
+ const labels=['ЭТАП 01 / СИТУАЦИЯ','ЭТАП 02 / ГИПОТЕЗА','ЭТАП 03 / ЭКСПЕРИМЕНТ','ЭТАП 04 / ПОНЯТИЕ','ЭТАП 05 / ИНЖЕНЕРНАЯ ЗАДАЧА','ЭТАП 06 / ВЫВОД','МИССИЯ ЗАВЕРШЕНА'];
+ const progress=[0,18,38,58,78,92,100];stepLabel.textContent=labels[step];updateProgress(progress[step]);
+ const next=n=>{materialsState.step=n;saveMaterials();renderMaterialsMission();};
+ if(step===0){
+  missionContent.innerHTML=['<h2>Почему материалы ведут себя по-разному?</h2><p class="mission-copy">На одну деталь давят. Резина сжимается, металлическая пластинка гнётся, а кусочек керамики может треснуть.</p>',
+  '<div class="materials-scene"><div class="material-sample sample-rubber">РЕЗИНА</div><div class="material-sample sample-metal">МЕТАЛЛ</div><div class="material-sample sample-ceramic">КЕРАМИКА</div><div class="material-force">↓ НАГРУЗКА</div></div>',
+  note('Строитель: «Надо брать самый твёрдый материал!»','Инженер: «Не всегда. Для разных задач нужны разные свойства».'),
+  '<div class="mission-callout"><span>ТВОЯ МИССИЯ</span><b>Исследовать, как материалы деформируются и какой из них подойдёт для конкретной задачи.</b></div>',
+  '<button class="button button-primary" id="materialsNext">Начать эксперимент <span>→</span></button>'].join('');
+  document.getElementById('materialsNext').addEventListener('click',()=>next(1));
+ }
+ if(step===1){
+  missionContent.innerHTML=['<h2>От чего зависит результат?</h2>',note('Инженер: «Что может произойти с материалом под нагрузкой?»','Выбери главные факторы.'),
+  '<div class="choice-list">',
+  option('materialsHypothesis','type','Свойства самого материала','Разные материалы по-разному сопротивляются деформации.','radio',materialsState.answers.hypothesis==='type'),
+  option('materialsHypothesis','load','Величина нагрузки','Чем больше нагрузка, тем сильнее может быть деформация.','radio',materialsState.answers.hypothesis==='load'),
+  option('materialsHypothesis','shape','Форма и размеры детали','Геометрия тоже влияет на её поведение.','radio',materialsState.answers.hypothesis==='shape'),
+  option('materialsHypothesis','color','Цвет детали','Цвет сам по себе не определяет механические свойства.','radio',materialsState.answers.hypothesis==='color'),
+  '</div><div id="materialsHypothesisFeedback"></div><button class="button button-primary" id="materialsHypothesisCheck">Проверить гипотезу <span>→</span></button>'].join('');
+  bindOptions('materialsHypothesis');
+  document.getElementById('materialsHypothesisCheck').addEventListener('click',()=>{const v=missionContent.querySelector('input[name="materialsHypothesis"]:checked');if(!v)return feedback('materialsHypothesisFeedback','Сначала выбери гипотезу.',true);materialsState.answers.hypothesis=v.value;next(2);});
+ }
+ if(step===2){
+  missionContent.innerHTML=['<h2>Испытай образец</h2><p class="mission-copy">Выбери материал и увеличивай нагрузку. Посмотри, как меняется поведение образца.</p>',
+  '<div class="materials-lab"><div class="materials-controls"><label><b>Материал</b><select id="materialsType"><option value="rubber">Резина</option><option value="steel">Сталь</option><option value="wood">Дерево</option><option value="ceramic">Керамика</option></select></label><label><b>Условная нагрузка</b><output id="materialsLoadValue">30 / 100</output><input id="materialsLoad" type="range" min="0" max="100" value="30"></label></div>',
+  '<div class="materials-test-area"><div class="materials-platen"></div><div class="materials-specimen" id="materialsSpecimen"></div><div class="materials-base"></div><div class="materials-arrows">↓</div></div>',
+  '<div class="materials-readout" id="materialsReadout"><b id="materialsBehavior">Образец деформируется</b><p id="materialsExplanation">Измени нагрузку и сравни реакцию.</p></div>',
+  '<p class="simulator-footnote">Учебная модель показывает только качественные различия. Нагрузка условная: здесь нет реальных значений прочности, жёсткости или предельной деформации.</p></div>',
+  '<button class="button button-primary" id="materialsNext">Разобраться в свойствах <span>→</span></button>'].join('');
+  const type=document.getElementById('materialsType'),load=document.getElementById('materialsLoad');
+  function updateMaterials(){
+   const t=type.value,n=Number(load.value),sample=document.getElementById('materialsSpecimen');
+   const data={
+    rubber:{name:'Резина',threshold:88,behavior:n<88?'Сжимается и может восстановиться':'Сильно деформирована',explain:n<88?'Эластичный материал может заметно менять форму и возвращаться к исходной после снятия нагрузки — в пределах допустимой деформации.':'Даже эластичный материал имеет пределы: чрезмерная нагрузка может повредить его.'},
+    steel:{name:'Сталь',threshold:78,behavior:n<78?'Слабо прогибается':'Возможна остаточная деформация',explain:n<78?'Сталь обычно жёстче резины: при той же геометрии её деформация часто меньше.':'Если напряжение превысит предел упругости, может остаться пластическая деформация; при ещё большей нагрузке возможно разрушение.'},
+    wood:{name:'Дерево',threshold:68,behavior:n<68?'Немного изгибается':'Возможны трещины или излом',explain:n<68?'Древесина может изгибаться, но её свойства зависят от направления волокон, влажности и дефектов.':'При неблагоприятной нагрузке или направлении волокон дерево может растрескаться или сломаться.'},
+    ceramic:{name:'Керамика',threshold:42,behavior:n<42?'Почти не меняет форму':'Хрупкое разрушение',explain:n<42?'Керамика обычно мало деформируется до разрушения. Малая заметная деформация не означает, что материал неуязвим.':'Хрупкий материал может разрушиться при небольшой пластической деформации. Реальная прочность зависит от состава и дефектов.'}
+   }[t];
+   const failed=n>=data.threshold;
+   document.getElementById('materialsLoadValue').textContent=n+' / 100';
+   document.getElementById('materialsBehavior').textContent=data.behavior;
+   document.getElementById('materialsExplanation').textContent=data.explain;
+   document.getElementById('materialsReadout').dataset.state=failed?'warning':'normal';
+   sample.dataset.material=t;sample.dataset.failed=failed?'true':'false';
+   sample.style.setProperty('--sample-bend',(Math.min(n,85)/85*12)+'deg');
+   sample.style.setProperty('--sample-squash',(1-Math.min(n,85)/850).toFixed(2));
+  }
+  type.addEventListener('change',updateMaterials);load.addEventListener('input',updateMaterials);updateMaterials();
+  document.getElementById('materialsNext').addEventListener('click',()=>next(3));
+ }
+ if(step===3){
+  missionContent.innerHTML=['<h2>Четыре свойства — не одно и то же</h2>',
+  '<div class="engineering-note"><span class="engineering-tag">ЖЁСТКОСТЬ</span><h3>Насколько трудно изменить форму?</h3><p>Жёсткость — сопротивление деформации. Жёсткая деталь при одинаковых условиях прогибается меньше.</p></div>',
+  '<div class="engineering-note engineering-note-small"><span class="engineering-tag">ПРОЧНОСТЬ</span><h3>Какую нагрузку выдержит?</h3><p>Прочность характеризует сопротивление разрушению при нагрузке.</p></div>',
+  '<div class="engineering-note"><span class="engineering-tag">ПЛАСТИЧНОСТЬ</span><h3>Может ли изменить форму и не сломаться?</h3><p>Пластичный материал способен получить остаточную деформацию без разрушения.</p></div>',
+  '<div class="engineering-note engineering-note-small"><span class="engineering-tag">ХРУПКОСТЬ</span><h3>Ломается почти без пластической деформации</h3><p>Хрупкий материал разрушается, почти не меняя форму необратимо.</p></div>',
+  '<div class="mission-feedback">Упругость — способность возвращаться к исходной форме после снятия нагрузки, если предел упругости не превышен.</div>',
+  '<button class="button button-primary" id="materialsNext">Применить знания <span>→</span></button>'].join('');
+  document.getElementById('materialsNext').addEventListener('click',()=>next(4));
+ }
+ if(step===4){
+  missionContent.innerHTML=['<h2>Подбери материал для задачи</h2>',note('Сметчица: «Нам нужен материал не просто крепкий, а подходящий по свойствам».','Выбери варианты, которые разумно подходят для каждой детали.'),
+  '<div class="materials-task"><b>Амортизирующая прокладка</b><p>Нужно сжиматься и частично возвращать форму.</p><div class="choice-list">',
+  option('materialsTask','rubber','Резина','Подходит благодаря эластичности.','radio',materialsState.answers.task==='rubber'),
+  option('materialsTask','ceramic','Керамика','Обычно хрупкая и плохо подходит для такой задачи.','radio',materialsState.answers.task==='ceramic'),
+  option('materialsTask','glass','Стекло','Жёсткое, но хрупкое.','radio',materialsState.answers.task==='glass'),
+  '</div><div id="materialsTaskFeedback"></div><button class="button button-primary" id="materialsTaskCheck">Проверить выбор <span>→</span></button></div>'].join('');
+  bindOptions('materialsTask');
+  document.getElementById('materialsTaskCheck').addEventListener('click',()=>{const v=missionContent.querySelector('input[name="materialsTask"]:checked');if(!v)return feedback('materialsTaskFeedback','Сначала выбери материал.',true);materialsState.answers.task=v.value;if(v.value!=='rubber')return feedback('materialsTaskFeedback','Подумай, какой материал может сжиматься и восстанавливать форму.',true);next(5);});
+ }
+ if(step===5){
+  missionContent.innerHTML=['<h2>Ты выбрал по свойствам!</h2><p class="mission-copy">Для амортизирующей прокладки важна упругость, а не только высокая жёсткость или прочность.</p>',
+  '<div class="solution-plan"><span>ЗАПОМНИ</span><b>Сначала задача — потом материал</b><p>В инженерии учитывают нагрузку, форму детали, условия работы, температуру, износ, стоимость и безопасность. Один материал не бывает лучшим для всего.</p></div>',
+  note('Инженер: «Материал выбирают не по одному красивому слову в паспорте»','Проверяют свойства всей детали и условия, в которых она будет работать.'),
+  '<button class="button button-primary" id="materialsFinish">Завершить миссию <span>✓</span></button>'].join('');
+  document.getElementById('materialsFinish').addEventListener('click',()=>{materialsState.completed=true;materialsState.step=6;saveMaterials();renderMaterialsMission();});
+ }
+ if(step===6){
+  missionContent.innerHTML=['<div class="mission-complete-mark">★</div><h2>Лаборатория закрыта!</h2><p class="mission-copy">Ты сравнил материалы, увидел разные виды деформации и подобрал материал для инженерной задачи.</p>',
+  '<div class="mission-callout"><span>ДОСЬЕ №005 ЗАКРЫТО</span><b>Жёсткость, прочность, пластичность и хрупкость — разные свойства.</b></div>',
+  '<button class="button button-primary" id="materialsRestart">Пройти миссию заново <span>↻</span></button>'].join('');
+  document.getElementById('materialsRestart').addEventListener('click',()=>{materialsState={step:0,answers:{},completed:false};saveMaterials();renderMaterialsMission();});
+ }
+}
+
 function renderMission(){
+ if(activeMission==='materials'){renderMaterialsMission();return;}
  if(activeMission==='tower'){renderTowerMission();return;}
  if(activeMission==='bridge'){renderBridgeMission();return;}
  if(activeMission==='quake'){renderQuakeMission();return;}
