@@ -20,143 +20,138 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-expanded', String(opened));
 });
 
+// Инженерная миссия №001 — прогресс и ответы сохраняются на устройстве.
 const missionContent = document.getElementById('missionContent');
 const stepLabel = document.getElementById('stepLabel');
 const progressText = document.getElementById('progressText');
 const progressBar = document.getElementById('progressBar');
-let missionStep = 0;
-const missionAnswers = {};
+const missionStorageKey = 'academy-mission-001-state';
+const stepProgress = [0,14,32,54,74,91,100];
+let missionState = {step:0,answers:{},completed:false};
+try {
+  const saved = JSON.parse(localStorage.getItem(missionStorageKey) || 'null');
+  if (saved && Number.isInteger(saved.step) && saved.step >= 0 && saved.step <= 6) missionState = {...missionState,...saved,answers:saved.answers || {}};
+} catch (error) { console.warn('Не удалось восстановить прогресс миссии',error); }
+function saveMission(){try{localStorage.setItem(missionStorageKey,JSON.stringify(missionState));}catch(error){console.warn('Не удалось сохранить прогресс',error);}}
+function updateProgress(n){progressText.textContent=n+'%';progressBar.style.width=n+'%';}
+function goMissionStep(n){missionState.step=n;saveMission();renderMission();}
+function note(title,text){return '<div class="question-box"><b>'+title+'</b><p>'+text+'</p></div>';}
+function option(name,value,title,desc,type,checked){return '<label class="choice'+(checked?' selected':'')+'"><input type="'+(type||'radio')+'" name="'+name+'" value="'+value+'"'+(checked?' checked':'')+'><span><strong>'+title+'</strong><small>'+desc+'</small></span></label>';}
+function bindOptions(name,type){missionContent.querySelectorAll('input[name="'+name+'"]').forEach(function(input){input.addEventListener('change',function(){if(type==='checkbox'){input.closest('.choice').classList.toggle('selected',input.checked);}else{missionContent.querySelectorAll('.choice').forEach(function(label){const radio=label.querySelector('input[name="'+name+'"]');if(radio)label.classList.toggle('selected',radio.checked);});}});});}
+function feedback(id,message,warning){const el=document.getElementById(id);if(el)el.innerHTML='<div class="mission-feedback'+(warning?' warning':'')+'">'+message+'</div>';}
+function resetMission(){missionState={step:0,answers:{},completed:false};saveMission();renderMission();}
 
-function updateProgress(value) {
-  progressText.textContent = value + '%';
-  progressBar.style.width = value + '%';
+function renderMission(){
+ const step=missionState.step;
+ const labels=['ЭТАП 01 / СИТУАЦИЯ','ЭТАП 02 / ГИПОТЕЗА','ЭТАП 03 / ИССЛЕДОВАНИЕ','ЭТАП 04 / ДИАГНОСТИКА','ЭТАП 05 / РЕШЕНИЕ','ЭТАП 06 / ПРОВЕРКА','МИССИЯ ЗАВЕРШЕНА'];
+ stepLabel.textContent=labels[step];updateProgress(stepProgress[step]);
+
+ if(step===0){
+  missionContent.innerHTML=[
+   '<h2>Ой! Что случилось с дорогой?</h2>',
+   '<p class="mission-copy">Строитель приехал на знакомый участок и обнаружил, что после зимы дорога покрылась трещинами, а кое-где асфальт просел и пошёл волнами. Осенью всё выглядело нормально.</p>',
+   '<div class="case-scene"><div class="scene-sky"></div><div class="scene-ground"></div><div class="scene-road"><i></i><i></i><i></i></div><div class="scene-crack"></div><div class="scene-marker">!</div></div>',
+   note('Строитель: «Я могу просто залатать ямы?»','Погоди! Если не найти причину, дорогу может снова повредить. Давай пригласим Инженера и разберёмся, что происходит под асфальтом.'),
+   '<div class="mission-callout"><span>ТВОЯ МИССИЯ</span><b>Найти причину повреждения и предложить способ снизить риск повторения.</b></div>',
+   '<button class="button button-primary" id="missionNext">Вызвать Инженера <span>→</span></button>'
+  ].join('');
+  document.getElementById('missionNext').addEventListener('click',function(){goMissionStep(1);});
+ }
+ if(step===1){
+  missionContent.innerHTML=[
+   '<h2>Сначала — гипотеза!</h2><p class="mission-copy">У одной проблемы может быть несколько причин. Инженер начинает с предположения, а затем проверяет его по наблюдениям и измерениям.</p>',
+   note('Инженер: «Что могло повредить дорогу?»','Выбери наиболее вероятную версию. Здесь можно ошибиться — главное, потом проверить свою идею.'),
+   '<div class="choice-list">',
+   option('hypothesis','frost','Морозное пучение грунта','При промерзании вода могла образовывать лёд, который деформирует грунт и дорожную конструкцию.','radio',missionState.answers.hypothesis==='frost'),
+   option('hypothesis','water','Переувлажнение основания','Талая или грунтовая вода могла ослабить грунт под покрытием.','radio',missionState.answers.hypothesis==='water'),
+   option('hypothesis','load','Тяжёлый транспорт','Повторяющиеся нагрузки от машин могли вызвать усталостные повреждения.','radio',missionState.answers.hypothesis==='load'),
+   option('hypothesis','material','Дефекты материалов или строительства','Нарушения при устройстве слоёв дороги тоже могут привести к разрушению.','radio',missionState.answers.hypothesis==='material'),
+   '</div><div id="hypothesisFeedback"></div><button class="button button-primary" id="checkHypothesis">Зафиксировать гипотезу <span>→</span></button>'
+  ].join('');
+  bindOptions('hypothesis');
+  document.getElementById('checkHypothesis').addEventListener('click',function(){const v=missionContent.querySelector('input[name="hypothesis"]:checked');if(!v)return feedback('hypothesisFeedback','Выбери одну версию. Расследование начинается с вопроса.',true);missionState.answers.hypothesis=v.value;goMissionStep(2);});
+ }
+ if(step===2){
+  missionContent.innerHTML=[
+   '<h2>Заглянем под асфальт</h2><p class="mission-copy">Нажимай на слои разреза — Инженер объяснит, что находится под поверхностью. Затем проследи, что происходит с водой в течение года.</p>',
+   note('Инженер: «Повреждение видно сверху, но причина может быть глубже»','Изучи слои конструкции. Не каждый грунт ведёт себя одинаково: важны его состав, влажность и температура.'),
+   '<div class="road-lab"><div class="road-cross-section" aria-label="Интерактивный разрез дорожной конструкции">',
+   '<button class="road-layer layer-asphalt active" data-layer="asphalt"><span>01</span> Асфальт</button><button class="road-layer layer-base" data-layer="base"><span>02</span> Основание</button><button class="road-layer layer-subbase" data-layer="subbase"><span>03</span> Подстилающий слой</button><button class="road-layer layer-soil" data-layer="soil"><span>04</span> Естественный грунт</button><div class="layer-water"><i></i><i></i><i></i></div></div>',
+   '<div class="layer-info" id="layerInfo"><b>Асфальтобетонное покрытие</b><p>Верхний слой принимает воздействие колёс, осадков и перепадов температуры. Трещины могут быть следствием процессов в нижележащих слоях.</p></div></div>',
+   '<div class="season-lab"><div class="season-heading"><span>МИНИ-ЭКСПЕРИМЕНТ</span><b>Что происходит с грунтом в течение года?</b></div><div class="season-buttons"><button class="season-button active" data-season="autumn">Осень</button><button class="season-button" data-season="winter">Зима</button><button class="season-button" data-season="spring">Весна</button></div><div class="season-result" id="seasonResult">Осенью грунт ещё не промёрз. Вода находится в порах, а её количество зависит от осадков, грунтовых вод и водоотвода.</div></div>',
+   '<button class="button button-primary" id="missionNext">Перейти к полевым данным <span>→</span></button>'
+  ].join('');
+  const layers={
+   asphalt:['Асфальтобетонное покрытие','Верхний слой принимает воздействие колёс, осадков и перепадов температуры. Трещины могут быть следствием процессов в нижележащих слоях.'],
+   base:['Основание дорожной одежды','Обычно состоит из подобранных минеральных материалов. Оно распределяет нагрузку от транспорта и помогает сохранять устойчивость конструкции.'],
+   subbase:['Подстилающий слой','В зависимости от проекта может выполнять разделяющую, фильтрующую, дренирующую или теплоизолирующую функцию.'],
+   soil:['Естественный грунт','Свойства грунта, его влажность и температурный режим важны для оценки морозного пучения. Не каждый суглинок обязательно пучинистый.']
+  };
+  missionContent.querySelectorAll('[data-layer]').forEach(function(btn){btn.addEventListener('click',function(){missionContent.querySelectorAll('[data-layer]').forEach(function(x){x.classList.toggle('active',x===btn);});const f=layers[btn.dataset.layer];document.getElementById('layerInfo').innerHTML='<b>'+f[0]+'</b><p>'+f[1]+'</p>';});});
+  const seasons={
+   autumn:'Осенью грунт ещё не промёрз. Вода находится в порах; её количество зависит от осадков, грунтовых вод и водоотвода.',
+   winter:'При промерзании вода может перемещаться к фронту промерзания. В некоторых грунтах формируются ледяные линзы, способные вызывать подъём и деформацию.',
+   spring:'При оттаивании лёд превращается в воду. Грунт может стать переувлажнённым и временно потерять часть прочности; транспортная нагрузка усиливает повреждения.'
+  };
+  missionContent.querySelectorAll('[data-season]').forEach(function(btn){btn.addEventListener('click',function(){missionContent.querySelectorAll('[data-season]').forEach(function(x){x.classList.toggle('active',x===btn);});document.getElementById('seasonResult').textContent=seasons[btn.dataset.season];});});
+  document.getElementById('missionNext').addEventListener('click',function(){goMissionStep(3);});
+ }
+ if(step===3){
+  missionContent.innerHTML=[
+   '<h2>Проверим три условия</h2><p class="mission-copy">Инженер изучил разрез и подготовил учебный отчёт. Отметь, какие факторы присутствуют на участке.</p>',
+   note('Инженер: «Для морозного пучения важна комбинация условий»','Нужны склонный к пучению грунт, его промерзание и доступная вода. Сверяй каждый пункт с данными отчёта.'),
+   '<div class="field-report"><div class="report-stamp">ПОЛЕВОЙ ОТЧЁТ / 001-А</div><ul><li>В разрезе обнаружен пылеватый суглинок; лабораторная оценка указывает на потенциальную морозную пучинистость.</li><li>Расчётная глубина промерзания достигает исследуемого слоя.</li><li>Грунтовые воды расположены относительно близко; капиллярная кайма может достигать зоны промерзания.</li></ul></div><div class="choice-list">',
+   option('condition','soil','Потенциально морозопучинистый грунт','Это подтверждено описанием и лабораторной оценкой.','checkbox',missionState.answers.conditions&&missionState.answers.conditions.includes('soil')),
+   option('condition','freeze','Промерзание достигает слоя','Это подтверждено расчётом глубины промерзания.','checkbox',missionState.answers.conditions&&missionState.answers.conditions.includes('freeze')),
+   option('condition','water','Доступная для миграции вода','Капиллярная кайма может достигать зоны промерзания.','checkbox',missionState.answers.conditions&&missionState.answers.conditions.includes('water')),
+   '</div><div id="diagnosisFeedback"></div><button class="button button-primary" id="checkDiagnosis">Подтвердить диагностику <span>→</span></button>'
+  ].join('');
+  bindOptions('condition','checkbox');
+  document.getElementById('checkDiagnosis').addEventListener('click',function(){const values=[...missionContent.querySelectorAll('input[name="condition"]:checked')].map(function(x){return x.value;});missionState.answers.conditions=values;if(values.length!==3){saveMission();return feedback('diagnosisFeedback','В отчёте указаны все три фактора. Проверь, не пропустил ли ты один из них.',true);}goMissionStep(4);});
+ }
+ if(step===4){
+  missionContent.innerHTML=[
+   '<h2>Выбираем инженерное решение</h2><p class="mission-copy">Можно воздействовать на водный режим, свойства грунта или глубину промерзания. Выбери стратегию и оцени её ограничения.</p>',
+   note('Строитель: «А если просто положить новый асфальт?»','Это быстро, но поможет ли? Подумай, устраняет ли выбранный способ причину, которая находится под покрытием.'),
+   '<div class="choice-list">',
+   option('solution','drainage','Улучшить водоотвод','Организовать отвод поверхностной и, если требуется, подземной воды.','radio',missionState.answers.solution==='drainage'),
+   option('solution','replace','Заменить проблемный грунт','Удалить пучинистый грунт в расчётной зоне и устроить подходящий непучинистый материал.','radio',missionState.answers.solution==='replace'),
+   option('solution','insulate','Ограничить промерзание','Предусмотреть рассчитанную теплоизоляцию в конструкции дороги.','radio',missionState.answers.solution==='insulate'),
+   option('solution','asphalt','Только восстановить асфальт','Залатать трещины и уложить новое покрытие, не меняя основание.','radio',missionState.answers.solution==='asphalt'),
+   '</div><div id="solutionFeedback"></div><button class="button button-primary" id="checkSolution">Оценить моё решение <span>→</span></button>'
+  ].join('');
+  bindOptions('solution');
+  document.getElementById('checkSolution').addEventListener('click',function(){const v=missionContent.querySelector('input[name="solution"]:checked');if(!v)return feedback('solutionFeedback','Выбери стратегию, которую ты предложил бы для этого участка.',true);missionState.answers.solution=v.value;goMissionStep(5);});
+ }
+ if(step===5){
+  const solutions={
+   drainage:['Водоотвод — разумное направление решения.','Уменьшение поступления и накопления воды может снизить риск морозного пучения и весеннего переувлажнения. Но сначала нужно выяснить источники воды, рельеф, направление стока и возможность безопасного сброса. Один дренаж не всегда решает проблему капиллярного притока.','Водоотвод и управление влагой'],
+   replace:['Замена грунта может быть эффективной.','Если проблемный слой действительно морозопучинистый, его замена подходящим непучинистым материалом может убрать один из ключевых факторов. Нужно рассчитать размеры замены, уплотнение и совместимость слоёв.','Замена грунта в расчётной зоне'],
+   insulate:['Теплоизоляция может ограничить промерзание.','Правильно рассчитанная теплоизоляция помогает не допустить промерзания пучинистого слоя в критической зоне. Учитываются климат, нагрузки, влажность и долговечность материала.','Теплоизоляция дорожной конструкции'],
+   asphalt:['Новый асфальт не устраняет причину.','Покрытие можно восстановить, но если грунт продолжит пучиться или переувлажняться, деформации могут повториться. Сначала исследуют основание и водный режим.','Сначала диагностика основания, затем ремонт покрытия']
+  };
+  const result=solutions[missionState.answers.solution]||solutions.asphalt;
+  missionContent.innerHTML=[
+   '<h2>'+result[0]+'</h2><div class="mission-feedback">'+result[1]+'</div>',
+   '<div class="solution-plan"><span>ТВОЙ ПЛАН ДЕЙСТВИЙ</span><b>'+result[2]+'</b><p>Перед проектированием инженер проверит геологические и гидрогеологические условия, конструкцию дорожной одежды, нагрузки и возможность реализации выбранной меры.</p></div>',
+   note('Инженер: «Решение должно работать не только на бумаге»','После ремонта участок нужно контролировать: наблюдать за водоотводом, сезонными деформациями и состоянием покрытия.'),
+   '<div class="question-box"><b>Проверка результата</b><p>В учебной модели мы нашли сочетание трёх условий морозного пучения. В реальном проекте нужны инженерно-геологические изыскания, лабораторные испытания и расчёты. Нельзя гарантировать результат только по одному признаку.</p></div>',
+   '<button class="button button-primary" id="finishMission">Завершить расследование <span>✓</span></button><button class="button button-quiet" id="restartMission">Пройти заново</button>'
+  ].join('');
+  document.getElementById('finishMission').addEventListener('click',function(){missionState.completed=true;missionState.step=6;saveMission();renderMission();});
+  document.getElementById('restartMission').addEventListener('click',resetMission);
+ }
+ if(step===6){
+  missionContent.innerHTML=[
+   '<div class="mission-complete-mark">★</div><h2>Расследование завершено!</h2>',
+   '<p class="mission-copy">Ты прошёл путь от наблюдения до инженерного решения: выдвинул гипотезу, изучил конструкцию дороги, проверил условия и оценил способ снизить риск повреждений.</p>',
+   '<div class="mission-callout"><span>ДОСЬЕ №001 ЗАКРЫТО</span><b>Следующий уровень — научиться читать инженерный разрез и сравнивать несколько вариантов конструкции.</b></div>',
+   '<div class="fact-grid"><div class="fact-card"><b>НАБЛЮДЕНИЕ</b><p>Заметить проблему и собрать факты.</p></div><div class="fact-card"><b>АНАЛИЗ</b><p>Проверить гипотезу по данным.</p></div><div class="fact-card"><b>РЕШЕНИЕ</b><p>Выбрать меру и оценить ограничения.</p></div></div>',
+   '<button class="button button-primary" id="restartMission">Начать миссию заново <span>↻</span></button>'
+  ].join('');
+  document.getElementById('restartMission').addEventListener('click',resetMission);
+ }
 }
-function renderMission() {
-  if (missionStep === 0) {
-    stepLabel.textContent = 'ЭТАП 01 / СИТУАЦИЯ';
-    missionContent.innerHTML = `
-      <h2>Что случилось с дорогой?</h2>
-      <p class="mission-copy">Представь: наступила весна. Снег растаял, и на участке дороги обнаружились трещины, неровности и несколько глубоких выбоин. Осенью покрытие было почти ровным.</p>
-      <div class="case-scene"><div class="scene-sky"></div><div class="scene-ground"></div><div class="scene-road"><i></i><i></i><i></i></div><div class="scene-crack"></div><div class="scene-marker">!</div></div>
-      <div class="question-box"><b>Твоя задача</b><p>Выяснить, почему дорога разрушилась, и предложить инженерное решение, которое поможет снизить риск повторения проблемы.</p></div>
-      <button class="button button-primary" id="missionNext">Начать расследование <span>→</span></button>`;
-    document.getElementById('missionNext').addEventListener('click', () => { missionStep = 1; updateProgress(15); renderMission(); });
-  } else if (missionStep === 1) {
-    stepLabel.textContent = 'ЭТАП 02 / ГИПОТЕЗА';
-    missionContent.innerHTML = `
-      <h2>С чего начнём расследование?</h2>
-      <p class="mission-copy">Инженер не угадывает причину по одному признаку. Он формулирует гипотезу, а затем ищет данные, которые могут её подтвердить или опровергнуть.</p>
-      <p class="mission-copy"><b>Как ты думаешь, что могло стать главной причиной повреждений?</b></p>
-      <div class="choice-list">
-        <label class="choice"><input type="radio" name="hypothesis" value="frost"><span><strong>Морозное пучение грунта</strong><small>Вода в грунте замерзала, лёд деформировал основание дороги.</small></span></label>
-        <label class="choice"><input type="radio" name="hypothesis" value="water"><span><strong>Избыток воды</strong><small>Талые или грунтовые воды переувлажнили основание.</small></span></label>
-        <label class="choice"><input type="radio" name="hypothesis" value="load"><span><strong>Транспортная нагрузка</strong><small>Тяжёлые машины постепенно разрушили покрытие.</small></span></label>
-        <label class="choice"><input type="radio" name="hypothesis" value="material"><span><strong>Некачественные материалы</strong><small>Покрытие или основание могли быть устроены с нарушениями.</small></span></label>
-      </div>
-      <div id="hypothesisFeedback"></div>
-      <button class="button button-primary" id="checkHypothesis">Проверить гипотезу <span>→</span></button>`;
-    missionContent.querySelectorAll('input[name="hypothesis"]').forEach(input => input.addEventListener('change', () => {
-      missionContent.querySelectorAll('.choice').forEach(label => label.classList.toggle('selected', label.querySelector('input').checked));
-    }));
-    document.getElementById('checkHypothesis').addEventListener('click', () => {
-      const selected = missionContent.querySelector('input[name="hypothesis"]:checked');
-      if (!selected) {
-        document.getElementById('hypothesisFeedback').innerHTML = '<div class="mission-feedback warning">Сначала выбери гипотезу — можно ошибаться, это часть исследования.</div>';
-        return;
-      }
-      missionAnswers.hypothesis = selected.value;
-      missionStep = 2; updateProgress(35); renderMission();
-    });
-  } else if (missionStep === 2) {
-    stepLabel.textContent = 'ЭТАП 03 / ОБЪЯСНЕНИЕ';
-    const frost = missionAnswers.hypothesis === 'frost';
-    missionContent.innerHTML = `
-      <h2>${frost ? 'Хорошая гипотеза. Проверим, как это работает.' : 'Интересная версия. Посмотрим на механизм.'}</h2>
-      <p class="mission-copy">Морозное пучение — это увеличение объёма и деформация грунта при промерзании. В некоторых грунтах вода может перемещаться к зоне промерзания и образовывать там ледяные линзы. Они способны поднимать грунт и деформировать дорожную конструкцию.</p>
-      <div class="fact-grid">
-        <div class="fact-card"><b>01 / ГРУНТ</b><p>Нужен грунт, склонный к морозному пучению. Например, некоторые пылеватые грунты и суглинки.</p></div>
-        <div class="fact-card"><b>02 / ХОЛОД</b><p>Фронт промерзания должен достигнуть пучинистого слоя.</p></div>
-        <div class="fact-card"><b>03 / ВОДА</b><p>В зоне промерзания должна быть доступная вода, которая может поступать к ледяным линзам.</p></div>
-      </div>
-      <div class="question-box"><b>Важное различие</b><p>Морозное пучение может деформировать грунт зимой, а весной оттаявший и переувлажнённый грунт теряет часть прочности. Под действием транспорта повреждения покрытия могут усиливаться.</p></div>
-      <button class="button button-primary" id="missionNext">Перейти к диагностике <span>→</span></button>`;
-    document.getElementById('missionNext').addEventListener('click', () => { missionStep = 3; updateProgress(50); renderMission(); });
-  } else if (missionStep === 3) {
-    stepLabel.textContent = 'ЭТАП 04 / ДИАГНОСТИКА';
-    missionContent.innerHTML = `
-      <h2>Соберём данные об участке</h2>
-      <p class="mission-copy">В этой учебной модели у нас есть три исходных наблюдения. Определи, какие условия присутствуют на участке.</p>
-      <div class="question-box"><b>Данные из инженерного отчёта</b><p>В разрезе обнаружен пылеватый суглинок. По расчёту фронт промерзания достиг этого слоя. Уровень грунтовых вод относительно близкий, а капиллярная кайма может достигать зоны промерзания.</p></div>
-      <div class="choice-list">
-        <label class="choice"><input type="checkbox" name="condition" value="soil"><span><strong>Есть потенциально морозопучинистый грунт</strong><small>Пылеватый суглинок при подходящем составе и водном режиме может быть пучинистым.</small></span></label>
-        <label class="choice"><input type="checkbox" name="condition" value="freeze"><span><strong>Промерзание достигает этого слоя</strong><small>Фронт промерзания проходит через исследуемый грунт.</small></span></label>
-        <label class="choice"><input type="checkbox" name="condition" value="water"><span><strong>Есть доступная для миграции вода</strong><small>Вода может поступать к фронту промерзания из близкой зоны насыщения.</small></span></label>
-      </div>
-      <div id="diagnosisFeedback"></div>
-      <button class="button button-primary" id="checkDiagnosis">Проверить диагностику <span>→</span></button>`;
-    missionContent.querySelectorAll('input[name="condition"]').forEach(input => input.addEventListener('change', () => {
-      input.closest('.choice').classList.toggle('selected', input.checked);
-    }));
-    document.getElementById('checkDiagnosis').addEventListener('click', () => {
-      const checked = [...missionContent.querySelectorAll('input[name="condition"]:checked')].map(input => input.value);
-      if (checked.length !== 3) {
-        document.getElementById('diagnosisFeedback').innerHTML = '<div class="mission-feedback warning">Пока отмечены не все условия. Вернись к данным отчёта и проверь каждый пункт.</div>';
-        return;
-      }
-      missionAnswers.conditions = checked; missionStep = 4; updateProgress(70); renderMission();
-    });
-  } else if (missionStep === 4) {
-    stepLabel.textContent = 'ЭТАП 05 / ИНЖЕНЕРНОЕ РЕШЕНИЕ';
-    missionContent.innerHTML = `
-      <h2>Как снизить риск повторения?</h2>
-      <p class="mission-copy">Теперь нужно предложить решение. Помни: хороший инженер не просто маскирует повреждение, а воздействует на причину.</p>
-      <div class="choice-list">
-        <label class="choice"><input type="radio" name="solution" value="drainage"><span><strong>Улучшить водоотвод</strong><small>Организовать отвод поверхностной и, если нужно, подземной воды, чтобы уменьшить поступление влаги к зоне промерзания.</small></span></label>
-        <label class="choice"><input type="radio" name="solution" value="replace"><span><strong>Заменить пучинистый грунт</strong><small>Удалить проблемный грунт в расчётной зоне и устроить слой из подходящего непучинистого материала.</small></span></label>
-        <label class="choice"><input type="radio" name="solution" value="insulate"><span><strong>Предусмотреть теплоизоляцию</strong><small>Ограничить глубину промерзания в конструкции дороги с помощью рассчитанного теплоизоляционного решения.</small></span></label>
-        <label class="choice"><input type="radio" name="solution" value="asphalt"><span><strong>Просто уложить новый асфальт</strong><small>Восстановить покрытие, не меняя грунт и водный режим.</small></span></label>
-      </div>
-      <div id="solutionFeedback"></div>
-      <button class="button button-primary" id="checkSolution">Проверить решение <span>→</span></button>`;
-    missionContent.querySelectorAll('input[name="solution"]').forEach(input => input.addEventListener('change', () => {
-      missionContent.querySelectorAll('.choice').forEach(label => label.classList.toggle('selected', label.querySelector('input').checked));
-    }));
-    document.getElementById('checkSolution').addEventListener('click', () => {
-      const selected = missionContent.querySelector('input[name="solution"]:checked');
-      if (!selected) {
-        document.getElementById('solutionFeedback').innerHTML = '<div class="mission-feedback warning">Выбери одно решение, чтобы мы могли разобрать его плюсы и ограничения.</div>';
-        return;
-      }
-      missionAnswers.solution = selected.value;
-      missionStep = 5; updateProgress(90); renderMission();
-    });
-  } else {
-    stepLabel.textContent = 'ЭТАП 06 / ВЫВОДЫ';
-    const chosen = missionAnswers.solution;
-    const solutions = {
-      drainage: ['Водоотвод — разумное направление решения.', 'Снижение поступления и накопления воды может уменьшить риск морозного пучения и весеннего переувлажнения. Но сначала нужно выяснить, откуда именно приходит вода, куда её можно безопасно отвести и не перекроет ли дренаж капиллярный приток только частично.'],
-      replace: ['Замена грунта может быть эффективной.', 'Если проблемный слой действительно морозопучинистый, его замена на подходящий непучинистый материал может устранить один из ключевых факторов. Важно рассчитать глубину и ширину замены, уплотнение и фильтрационную совместимость слоёв.'],
-      insulate: ['Теплоизоляция может ограничить промерзание.', 'Правильно рассчитанная теплоизоляция помогает не допустить промерзания пучинистого слоя в критической зоне. Нужно учитывать климат, нагрузки, влажность и долговечность материала.'],
-      asphalt: ['Одного нового слоя асфальта недостаточно.', 'Покрытие скроет повреждения, но если грунт продолжит пучиться или переувлажняться, деформации могут появиться снова. Сначала нужно разобраться с основанием и водой.']
-    };
-    const result = solutions[chosen];
-    missionContent.innerHTML = `
-      <h2>${result[0]}</h2>
-      <div class="mission-feedback">${result[1]}</div>
-      <div class="question-box"><b>Главный инженерный вывод</b><p>В учебной модели риск морозного пучения связан с сочетанием трёх условий: подходящего грунта, промерзания и доступной воды. В реальном проекте решение выбирают после инженерно-геологических и гидрогеологических изысканий, оценки конструкции дороги и расчётов.</p></div>
-      <div class="fact-grid"><div class="fact-card"><b>ТЫ ИССЛЕДОВАЛ</b><p>Сформулировал гипотезу и изучил механизм.</p></div><div class="fact-card"><b>ТЫ ПРОВЕРИЛ</b><p>Сопоставил условия участка с признаками процесса.</p></div><div class="fact-card"><b>ТЫ ПРЕДЛОЖИЛ</b><p>Инженерное решение и оценил его ограничения.</p></div></div>
-      <button class="button button-primary" id="finishMission">Завершить миссию <span>✓</span></button>
-      <button class="button button-quiet" id="restartMission">Пройти ещё раз</button>`;
-    document.getElementById('finishMission').addEventListener('click', () => {
-      localStorage.setItem('academy-mission-001-complete', 'true');
-      updateProgress(100);
-      missionContent.querySelector('h2').textContent = 'Миссия выполнена. Отличная работа!';
-      document.getElementById('finishMission').remove();
-    });
-    document.getElementById('restartMission').addEventListener('click', () => { missionStep = 0; updateProgress(0); renderMission(); });
-  }
-}
-if (localStorage.getItem('academy-mission-001-complete') === 'true') updateProgress(100);
 renderMission();
 
 const librarySearch = document.getElementById('librarySearch');
