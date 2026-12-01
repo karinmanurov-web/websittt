@@ -202,7 +202,7 @@ function renderQuakeMission(){
    document.getElementById('quakeResponse').textContent=level[0];
    document.getElementById('quakeExplanation').textContent=isolated?'Изоляция условно уменьшает передачу движения в модели. В реальности её эффект зависит от проекта и характеристик системы.':level[1];
    document.getElementById('quakeResponseFill').style.width=response+'%';
-   document.getElementById('quakeModel').style.setProperty('--quake-sway',(response/90*5)+'deg');
+   document.getElementById('quakeModel').querySelector('.quake-structure').style.animationDuration=(response>=65?'0.65s':response>=38?'1.2s':'1.8s');
    document.getElementById('quakeModel').dataset.response=response>=65?'high':response>=38?'medium':'low';
    document.getElementById('quakeReadout').dataset.response=response>=65?'high':response>=38?'medium':'low';
   }
