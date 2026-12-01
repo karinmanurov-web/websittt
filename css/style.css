@@ -456,3 +456,57 @@ em{font-style:normal}
 .reaction-piers i{width:14px;height:28px;background:#d9d4c9;border:2px solid var(--ink);border-top:0;font-style:normal;font-size:17px;font-weight:900;color:#267b45}
 .support-reaction small{display:block;font-size:9px;font-weight:800;color:var(--text)}
 @media(max-width:700px){.engineering-note{padding:13px}.engineering-note h3{font-size:15px}}
+
+
+/* Инженерная миссия №003 — устойчивость башни */
+.tower-scene{height:205px;position:relative;overflow:hidden;margin:18px 0;border:var(--border);border-radius:16px;background:linear-gradient(#bfe6fb 0 70%,#8cc45f 70%)}
+.tower-cloud{position:absolute;top:24px;left:15%;width:70px;height:24px;border-radius:30px;background:#fff;box-shadow:16px -10px 0 -3px #fff,34px 0 0 -4px #fff}
+.tower-wind{position:absolute;top:55px;left:5%;right:5%;font-size:23px;font-weight:900;letter-spacing:16px;color:#4a9ac4;white-space:nowrap;opacity:.8}
+.tower-ground{position:absolute;bottom:0;left:0;right:0;height:30%;background:repeating-linear-gradient(90deg,#83bd61,#83bd61 22px,#91c96e 23px,#91c96e 42px)}
+.scene-tower{position:absolute;bottom:26%;width:38px;border:3px solid var(--ink);background:repeating-linear-gradient(0deg,#ffbd45,#ffbd45 24px,#ffe29b 25px,#ffe29b 28px);display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+.scene-tower.tall{height:125px;left:28%;transform:rotate(5deg)}
+.scene-tower.short{height:62px;left:65%;width:48px}
+.scene-tower i{height:3px;width:100%;background:var(--ink)}
+.scene-tower b{position:absolute;bottom:-9px;left:-12px;right:-12px;height:10px;border:2px solid var(--ink);background:#d9d4c9}
+.tower-lab{margin:18px 0;padding:15px;border:var(--border);border-radius:17px;background:#fff}
+.tower-controls{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tower-control{display:grid;gap:8px;padding:11px;border:2px solid #e6dfce;border-radius:12px;background:#fffdf6}
+.tower-control b{font-size:12px}
+.tower-control output{font-size:13px;font-weight:900;color:#79510b}
+.tower-control input{width:100%;accent-color:var(--orange)}
+.tower-control-wide{grid-column:1/-1}
+.tower-model-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tower-model{height:220px;position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:12px;background:linear-gradient(#d6effb 0 76%,#8cc45f 76%);--tower-lean:0deg;--tower-width:56px}
+.tower-wind-lines{position:absolute;top:30px;left:5px;right:5px;text-align:center;color:#3999c4;font-size:19px;letter-spacing:8px}
+.tower-structure{position:absolute;z-index:2;bottom:25px;left:50%;width:var(--tower-width);height:125px;translate:-50% 0;transform:rotate(var(--tower-lean));transform-origin:bottom center;border:3px solid var(--ink);background:repeating-linear-gradient(0deg,#ffbd45,#ffbd45 23px,#ffe29b 24px,#ffe29b 27px);display:flex;flex-direction:column;justify-content:space-around;align-items:center;transition:width .2s,transform .2s}
+.tower-structure i{width:100%;height:3px;background:var(--ink)}
+.tower-structure b{position:absolute;top:-9px;left:-7px;right:-7px;height:9px;border:2px solid var(--ink);background:#d9d4c9}
+.tower-center{position:absolute;left:50%;top:48%;width:13px;height:13px;border:2px solid var(--ink);border-radius:50%;background:#ff6b39;box-shadow:0 0 0 3px #fff}
+.tower-plumb{position:absolute;left:50%;top:54%;height:55px;border-left:2px dashed #d84a2f}
+.tower-footprint{position:absolute;bottom:17px;left:50%;translate:-50% 0;height:12px;background:#d9d4c9;border:2px solid var(--ink);border-radius:3px;transition:width .2s}
+.tower-groundline{position:absolute;bottom:16px;left:0;right:0;border-top:2px dashed #477d3c}
+.tower-readout{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:12px;border:2px solid var(--ink);border-radius:12px;background:var(--blue-soft)}
+.tower-readout>span{font-size:10px;font-weight:900;letter-spacing:.08em}
+.tower-readout>b{font-size:15px}
+.tower-readout p{margin:0;font-size:12px;line-height:1.5;color:var(--text)}
+.tower-model[data-state="watch"] .tower-readout{background:var(--yellow-soft)}
+.tower-model[data-state="tip"]{background:linear-gradient(#f9e3d2 0 76%,#8cc45f 76%)}
+.tower-concept{background:#fff8e9}
+.tower-concept-blue{background:var(--blue-soft)}
+.center-demo{height:175px;position:relative;margin:12px auto 4px;max-width:330px;border-bottom:8px solid #8cc45f}
+.center-building{position:absolute;bottom:8px;left:43%;width:54px;height:125px;border:3px solid var(--ink);background:repeating-linear-gradient(0deg,#ffbd45,#ffbd45 24px,#ffe29b 25px,#ffe29b 28px);display:flex;flex-direction:column;justify-content:space-around}
+.center-building i{height:3px;background:var(--ink)}
+.center-building b{position:absolute;top:-8px;left:-7px;right:-7px;height:8px;background:#d9d4c9;border:2px solid var(--ink)}
+.center-building span{position:absolute;left:50%;top:45%;translate:-50% -50%;width:15px;height:15px;border-radius:50%;background:#ff633d;border:2px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+.center-line{position:absolute;left:calc(43% + 27px);bottom:8px;height:126px;border-left:2px dashed #d84a2f}
+.center-ground{position:absolute;bottom:0;left:35%;width:70px;height:8px;background:#d9d4c9;border:2px solid var(--ink)}
+.center-demo small{position:absolute;bottom:-25px;left:0;right:0;text-align:center;font-size:9px;color:var(--text)}
+.support-area-demo{height:120px;position:relative;margin:14px auto 0;max-width:340px}
+.support-area-base{position:absolute;left:27%;right:27%;bottom:27px;height:12px;border:2px solid var(--ink);background:#d9d4c9}
+.support-area-dot{position:absolute;bottom:45px;width:14px;height:14px;border:2px solid var(--ink);border-radius:50%;background:#ff633d}
+.support-area-dot.inside{left:46%}
+.support-area-dot.outside{left:84%;background:#fff}
+.support-area-demo span{position:absolute;bottom:3px;font-size:8px;font-weight:900}
+.support-area-demo span:nth-of-type(1){left:8%}
+.support-area-demo span:nth-of-type(2){right:3%}
+@media(max-width:700px){.tower-controls,.tower-model-wrap{grid-template-columns:1fr}.tower-control-wide{grid-column:auto}.tower-model{height:205px}.tower-readout{min-height:120px}}
