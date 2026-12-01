@@ -510,3 +510,53 @@ em{font-style:normal}
 .support-area-demo span:nth-of-type(1){left:8%}
 .support-area-demo span:nth-of-type(2){right:3%}
 @media(max-width:700px){.tower-controls,.tower-model-wrap{grid-template-columns:1fr}.tower-control-wide{grid-column:auto}.tower-model{height:205px}.tower-readout{min-height:120px}}
+
+/* FIELD CASE 004 — сейсмостойкость */
+.quake-scene{height:205px;position:relative;overflow:hidden;margin:18px 0;border:var(--border);border-radius:16px;background:linear-gradient(#bfe6fb 0 72%,#8cc45f 72%)}
+.quake-sky{position:absolute;inset:0 0 28%;background:linear-gradient(#a9dcf5,#e8f7ff)}
+.quake-ground{position:absolute;bottom:0;left:0;right:0;height:29%;background:repeating-linear-gradient(90deg,#83bd61,#83bd61 22px,#91c96e 23px,#91c96e 42px)}
+.quake-crack{position:absolute;bottom:0;left:48%;height:34px;width:3px;background:var(--ink);transform:rotate(22deg);box-shadow:8px 8px 0 -1px var(--ink)}
+.quake-building{position:absolute;bottom:28%;width:48px;height:112px;border:3px solid var(--ink);background:repeating-linear-gradient(0deg,#ffbd45,#ffbd45 23px,#ffe29b 24px,#ffe29b 28px);display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+.quake-building-a{left:28%;transform:rotate(-5deg)}.quake-building-b{left:65%;height:82px;width:57px;transform:rotate(2deg)}
+.quake-building i,.quake-structure i{height:3px;width:100%;background:var(--ink)}
+.quake-building b{position:absolute;bottom:-9px;left:-9px;right:-9px;height:9px;border:2px solid var(--ink);background:#d9d4c9}
+.quake-wave{position:absolute;top:24px;left:10%;right:10%;text-align:center;color:#3999c4;font-size:25px;letter-spacing:14px}
+.quake-lab{margin:18px 0;padding:15px;border:var(--border);border-radius:17px;background:#fff;display:grid;gap:14px}
+.quake-controls{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.quake-control{display:grid;gap:8px;padding:11px;border:2px solid #e6dfce;border-radius:12px;background:#fffdf6}
+.quake-control b{font-size:12px}.quake-control output{font-size:13px;font-weight:900;color:#79510b}.quake-control input{width:100%;accent-color:var(--orange)}.quake-control small{font-size:10px;line-height:1.45;color:#6b6670}
+.quake-model-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quake-model{height:220px;position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:12px;background:linear-gradient(#d6effb 0 76%,#8cc45f 76%);--quake-sway:2deg}
+.quake-groundline{position:absolute;bottom:25px;left:0;right:0;border-top:3px dashed #477d3c;animation:quake-ground 1.2s ease-in-out infinite alternate}
+.quake-base{position:absolute;bottom:25px;left:25%;right:25%;height:12px;border:2px solid var(--ink);background:#d9d4c9}
+.quake-structure{position:absolute;z-index:2;bottom:37px;left:50%;translate:-50% 0;width:62px;height:125px;border:3px solid var(--ink);background:repeating-linear-gradient(0deg,#ffbd45,#ffbd45 23px,#ffe29b 24px,#ffe29b 28px);display:flex;flex-direction:column;justify-content:space-around;align-items:center;transform-origin:bottom center;animation:quake-building 1.2s ease-in-out infinite}
+.quake-structure b{position:absolute;top:-9px;left:-7px;right:-7px;height:9px;border:2px solid var(--ink);background:#d9d4c9}
+.quake-motion-arrows{position:absolute;top:45%;left:5%;right:5%;text-align:center;color:#3999c4;font-size:28px;letter-spacing:55px}
+.quake-model[data-response="high"] .quake-structure{animation-duration:.65s}
+.quake-model[data-response="low"] .quake-structure{animation-duration:1.8s}
+.quake-readout{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:12px;border:2px solid var(--ink);border-radius:12px;background:var(--blue-soft)}
+.quake-readout>span{font-size:10px;font-weight:900;letter-spacing:.08em}.quake-readout>b{font-size:15px}.quake-readout p{margin:0;font-size:12px;line-height:1.5;color:var(--text)}
+.quake-readout[data-response="high"]{background:#ffd9bb}.quake-readout[data-response="medium"]{background:var(--yellow-soft)}
+.quake-isolation{display:flex;align-items:flex-start;gap:10px;padding:12px;border:2px solid #d5bd79;border-radius:11px;background:#fffdf6;cursor:pointer}
+.quake-isolation input{width:18px;height:18px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--grass-dark)}
+.quake-isolation span{display:grid;gap:4px}.quake-isolation b{font-size:12px}.quake-isolation small{font-size:11px;line-height:1.45;color:#69616a}
+.quake-frequency-demo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:12px;padding:12px;border-radius:11px;background:#fff}
+.quake-frequency-demo>span{font-size:9px;font-weight:900;text-align:center}.quake-frequency-bars{display:flex;align-items:center;gap:3px;height:38px}.quake-frequency-bars i{width:5px;border-radius:4px;background:var(--blue);height:12px}.quake-frequency-bars i:nth-child(2){height:24px}.quake-frequency-bars i:nth-child(3){height:34px}.quake-frequency-bars i:nth-child(4){height:24px}.quake-frequency-bars i:nth-child(5){height:12px}
+.quake-concept{background:#fff8e9}.quake-concept-blue{background:var(--blue-soft)}
+.quake-isolator-demo{height:150px;position:relative;margin:14px auto 4px;max-width:330px}
+.quake-demo-building{position:absolute;bottom:45px;left:40%;width:65px;height:90px;border:3px solid var(--ink);background:repeating-linear-gradient(0deg,#ffbd45,#ffbd45 20px,#ffe29b 21px,#ffe29b 25px);display:flex;flex-direction:column;justify-content:space-around}
+.quake-demo-building i{height:3px;background:var(--ink)}
+.quake-bearings{position:absolute;bottom:32px;left:35%;right:35%;height:13px;display:flex;justify-content:space-around}
+.quake-bearings b{width:18px;height:13px;border:2px solid var(--ink);border-radius:50%;background:#ffb34a}
+.quake-demo-ground{position:absolute;bottom:20px;left:22%;right:22%;height:12px;border:2px solid var(--ink);background:#8cc45f}
+.quake-isolator-demo small{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:9px}
+.quake-brace-demo{display:grid;justify-items:center;gap:8px;margin-top:14px}
+.quake-brace-demo>div{height:100px;width:80px;border:3px solid var(--ink);background:#fff;position:relative}
+.quake-brace-demo i{position:absolute;left:0;right:0;top:50%;height:3px;background:var(--navy)}
+.quake-brace-demo i:nth-child(2){top:0;bottom:0;left:50%;right:auto;width:3px;height:auto}
+.quake-brace-demo i:nth-child(3){top:0;left:0;right:auto;width:3px;height:100%;transform:rotate(-34deg);transform-origin:top left}
+.quake-brace-demo b{position:absolute;inset:0;border:0;border-top:3px solid var(--orange);transform:skewY(-34deg)}
+.quake-brace-demo span{font-size:10px;font-weight:800}
+@keyframes quake-building{0%,100%{transform:rotate(calc(var(--quake-sway) * -1))}50%{transform:rotate(var(--quake-sway))}}
+@keyframes quake-ground{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+@media(max-width:700px){.quake-controls,.quake-model-wrap{grid-template-columns:1fr}.quake-model{height:205px}.quake-readout{min-height:120px}.quake-frequency-demo{grid-template-columns:1fr}.quake-frequency-bars{justify-content:center}}
