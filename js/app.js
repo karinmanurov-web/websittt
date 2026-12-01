@@ -105,6 +105,7 @@ function renderTowerMission(){
    document.getElementById('towerHeightValue').textContent=h+' уровня';
    document.getElementById('towerBaseValue').textContent=b+' деления';
    document.getElementById('towerWindValue').textContent=w+'%';
+   document.querySelector('#towerModel .tower-structure').style.height=(50+h*25)+'px';
    document.getElementById('towerStatus').textContent=level[0];
    document.getElementById('towerExplanation').textContent=level[1];
    document.getElementById('towerRiskFill').style.width=Math.min(100,ratio*65)+'%';
@@ -197,14 +198,22 @@ function renderQuakeMission(){
    const closeness=1-Math.abs(g-b)/4;
    const response=Math.round((22+closeness*68)*(isolated?0.58:1));
    const level=response<38?['Небольшой отклик','В этой учебной модели колебания здания выражены слабо.']:response<65?['Умеренный отклик','Модель показывает заметное движение конструкции.']:['Усиленный отклик','Частоты близки: в модели отклик становится сильнее.'];
-   document.getElementById('quakeGroundValue').textContent=g;
-   document.getElementById('quakeBuildingValue').textContent=b;
+   const model=document.getElementById('quakeModel');
+   const structure=model.querySelector('.quake-structure');
+   const groundLine=model.querySelector('.quake-groundline');
+   const state=response>=65?'high':response>=38?'medium':'low';
+   const sway=isolated?Math.max(1.2,response/18):Math.max(1.5,response/13);
+   document.getElementById('quakeGroundValue').textContent=g+' / 5';
+   document.getElementById('quakeBuildingValue').textContent=b+' / 5';
    document.getElementById('quakeResponse').textContent=level[0];
-   document.getElementById('quakeExplanation').textContent=isolated?'Изоляция условно уменьшает передачу движения в модели. В реальности её эффект зависит от проекта и характеристик системы.':level[1];
+   document.getElementById('quakeExplanation').textContent=isolated?'Изоляция условно уменьшает размах движения здания. Частота толчков грунта при этом не меняется.':level[1];
    document.getElementById('quakeResponseFill').style.width=response+'%';
-   document.getElementById('quakeModel').querySelector('.quake-structure').style.animationDuration=(response>=65?'0.65s':response>=38?'1.2s':'1.8s');
-   document.getElementById('quakeModel').dataset.response=response>=65?'high':response>=38?'medium':'low';
-   document.getElementById('quakeReadout').dataset.response=response>=65?'high':response>=38?'medium':'low';
+   groundLine.style.animationDuration=(2.2-(g-1)*0.38)+'s';
+   structure.style.animationDuration=(2.2-(b-1)*0.38)+'s';
+   model.style.setProperty('--quake-left',(-sway)+'deg');
+   model.style.setProperty('--quake-right',sway+'deg');
+   model.dataset.response=state;
+   document.getElementById('quakeReadout').dataset.response=state;
   }
   [ground,building,isolation].forEach(el=>{el.addEventListener('input',updateQuake);el.addEventListener('change',updateQuake);});updateQuake();
   document.getElementById('quakeNext').addEventListener('click',()=>next(3));
