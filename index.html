@@ -3,16 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101c2c">
+  <meta name="theme-color" content="#5fb4ee">
   <meta name="description" content="Академия любознательных — интерактивные уроки, инженерные миссии и цифровая мастерская для тех, кому интересно, как устроен мир.">
   <title>Академия любознательных</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="Академия любознательных — главная">
       <span class="brand-mark">А<span>·</span></span>
@@ -43,13 +42,15 @@
           </div>
           <div class="hero-note"><span class="note-icon">✳</span><span>Для исследователей <b>8–15 лет</b><br>и всех, кто любит разбираться</span></div>
         </div>
-        <div class="hero-art" aria-label="Схематичная иллюстрация исследовательской лаборатории">
-          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-          <div class="planet"><span class="planet-line"></span><span class="planet-dot"></span></div>
+        <div class="hero-art">
+          <div class="cloud cloud-a" aria-hidden="true"></div><div class="cloud cloud-b" aria-hidden="true"></div>
+          <div class="grass" aria-hidden="true"></div>
+          <img class="hero-char hero-eng" src="assets/characters/eng_present.webp" width="319" height="520" alt="Инженер в очках и голубой рубашке показывает рукой">
+          <img class="hero-char hero-bld" src="assets/characters/bld_wave.webp" width="260" height="520" alt="Строитель в жёлтой каске и оранжевом жилете машет рукой">
+          <img class="hero-char hero-cat cat" src="assets/characters/cat17.webp" width="431" height="488" alt="Рыжий кот">
           <div class="floating-card card-blue"><span class="mini-icon">⌁</span><span>Задавай<br><b>вопросы</b></span></div>
           <div class="floating-card card-yellow"><span class="mini-icon">✳</span><span>Проверяй<br><b>гипотезы</b></span></div>
           <div class="floating-card card-white"><span class="mini-icon">↗</span><span>Создавай<br><b>своё</b></span></div>
-          <div class="art-caption">LAB / 001 <span>•</span> curiosity in action</div>
         </div>
       </div>
       <div class="wrap home-lower">
@@ -62,14 +63,16 @@
         </div>
       </div>
       <section class="mission-teaser wrap">
+        <img class="cat cat-teaser" src="assets/characters/cat_lie.webp" width="701" height="328" alt="" loading="lazy" decoding="async">
         <div class="teaser-label">ПЕРВАЯ ИНЖЕНЕРНАЯ МИССИЯ <span>№ 001</span></div>
         <div class="teaser-content"><div><h2>Куда исчезла<br><em>ровная дорога?</em></h2><p>Весной на асфальте появились трещины, ямы и неровности. Что произошло под поверхностью? Разберись как настоящий инженер.</p><button class="button button-primary" data-open-tab="missions">Открыть миссию <span>→</span></button></div><div class="road-visual"><div class="road-surface"></div><div class="soil soil-top"></div><div class="soil soil-bottom"></div><div class="ice-lens"></div><div class="water-drop">⌄</div><span class="road-label label-asphalt">асфальт</span><span class="road-label label-soil">грунт</span><span class="road-label label-ice">ледяные линзы</span></div></div>
       </section>
-      <footer class="footer wrap"><span>АКАДЕМИЯ ЛЮБОЗНАТЕЛЬНЫХ</span><span>Учись замечать. Пробуй объяснять. Создавай.</span><span>© 2026</span></footer>
+      <footer class="footer wrap"><img class="cat cat-footer" src="assets/characters/cat17.webp" width="431" height="488" alt="" loading="lazy" decoding="async"><span>АКАДЕМИЯ ЛЮБОЗНАТЕЛЬНЫХ</span><span>Учись замечать. Пробуй объяснять. Создавай.</span><span>© 2026</span></footer>
     </section>
 
     <section class="page wrap" id="academy">
-      <div class="page-heading"><div class="eyebrow">РАЗДЕЛ 01 / УЗНАТЬ</div><h1>Академия <em>любознательных</em></h1><p>Большие темы — маленькими понятными шагами. Выбирай направление и начинай исследовать.</p></div>
+      <div class="page-heading"><img class="heading-char" src="assets/characters/eng_present.webp" width="319" height="520" alt="" loading="lazy" decoding="async"><div class="eyebrow">РАЗДЕЛ 01 / УЗНАТЬ</div><h1>Академия <em>любознательных</em></h1><p>Большие темы — маленькими понятными шагами. Выбирай направление и начинай исследовать.</p></div>
+      <div class="cat-ledge"><img class="cat" src="assets/characters/cat_lie.webp" width="701" height="328" alt="" loading="lazy" decoding="async"></div>
       <div class="topic-grid">
         <article class="topic-card"><span class="topic-icon">⚙</span><span class="topic-tag">ТЕХНИКА</span><h3>Как всё работает</h3><p>Механизмы, машины, материалы, конструкции и инженерные решения вокруг нас.</p><span class="coming">Первые материалы скоро</span></article>
         <article class="topic-card"><span class="topic-icon">⌁</span><span class="topic-tag">ПРИРОДА</span><h3>Силы и явления</h3><p>Вода, ветер, температура, свет и процессы, которые меняют наш мир.</p><span class="coming">Первые материалы скоро</span></article>
@@ -79,15 +82,15 @@
     </section>
 
     <section class="page wrap" id="why">
-      <div class="page-heading"><div class="eyebrow">РАЗДЕЛ 02 / ПОНЯТЬ</div><h1>Почему так <em>происходит?</em></h1><p>Здесь мы не ограничиваемся ответом «потому что». Мы раскладываем явление на причины и связи.</p></div>
+      <div class="page-heading"><img class="heading-char" src="assets/characters/eng_think.webp" width="218" height="520" alt="" loading="lazy" decoding="async"><div class="eyebrow">РАЗДЕЛ 02 / ПОНЯТЬ</div><h1>Почему так <em>происходит?</em></h1><p>Здесь мы не ограничиваемся ответом «потому что». Мы раскладываем явление на причины и связи.</p></div>
       <div class="why-feature"><div class="why-number">01</div><div><span class="topic-tag">ПЕРВОЕ ИССЛЕДОВАНИЕ</span><h2>Почему зимой грунт поднимается, а весной дорога трескается?</h2><p>Начнём с морозного пучения: узнаем, как вода, холод и свойства грунта могут изменить поверхность дороги.</p><button class="text-button" data-open-tab="missions">Перейти к инженерной миссии <span>→</span></button></div><div class="why-graphic"><div class="frost-ring">−°</div><div class="frost-lines"></div><span>FROST / HEAVE</span></div></div>
-      <div class="coming-strip"><span>СЛЕДУЮЩИЕ ТЕМЫ</span><span>Почему мосты не падают?</span><span>Откуда берётся радуга?</span><span>Как работает водопровод?</span></div>
+      <div class="coming-strip"><img class="cat cat-strip" src="assets/characters/cat17.webp" width="431" height="488" alt="" loading="lazy" decoding="async"><span>СЛЕДУЮЩИЕ ТЕМЫ</span><span>Почему мосты не падают?</span><span>Откуда берётся радуга?</span><span>Как работает водопровод?</span></div>
     </section>
 
     <section class="page wrap" id="missions">
-      <div class="page-heading"><div class="eyebrow">РАЗДЕЛ 03 / РЕШИТЬ</div><h1>Инженерные <em>миссии</em></h1><p>Ты — исследователь. Перед тобой проблема, а все ответы предстоит найти самостоятельно.</p></div>
+      <div class="page-heading"><img class="heading-char" src="assets/characters/bld_point.webp" width="348" height="520" alt="" loading="lazy" decoding="async"><div class="eyebrow">РАЗДЕЛ 03 / РЕШИТЬ</div><h1>Инженерные <em>миссии</em></h1><p>Ты — исследователь. Перед тобой проблема, а все ответы предстоит найти самостоятельно.</p></div>
       <div class="mission-layout">
-        <aside class="mission-sidebar"><div class="mission-id">FIELD CASE <b>001</b></div><div class="mission-status"><span class="status-dot"></span> ДОСТУПНА</div><h3>Весеннее разрушение дороги</h3><p>На загородной дороге после зимы появились трещины, просадки и выбоины.</p><div class="mission-meta"><span>◷ 10–15 мин</span><span>⌖ Геотехника</span><span>◇ Начальный уровень</span></div><div class="mission-progress"><div class="progress-label"><span>ТВОЙ ПРОГРЕСС</span><b id="progressText">0%</b></div><div class="progress-track"><span id="progressBar"></span></div></div></aside>
+        <aside class="mission-sidebar"><img class="cat cat-inspector" src="assets/characters/cat_hat.webp" width="431" height="502" alt="Кот в каске — главный инспектор" loading="lazy" decoding="async"><div class="mission-id">FIELD CASE <b>001</b></div><div class="mission-status"><span class="status-dot"></span> ДОСТУПНА</div><h3>Весеннее разрушение дороги</h3><p>На загородной дороге после зимы появились трещины, просадки и выбоины.</p><div class="mission-meta"><span>◷ 10–15 мин</span><span>⌖ Геотехника</span><span>◇ Начальный уровень</span></div><div class="mission-progress"><div class="progress-label"><span>ТВОЙ ПРОГРЕСС</span><b id="progressText">0%</b></div><div class="progress-track"><span id="progressBar"></span></div></div></aside>
         <div class="mission-main">
           <div class="mission-step-label" id="stepLabel">ЭТАП 01 / СИТУАЦИЯ</div>
           <div id="missionContent" aria-live="polite">
@@ -102,7 +105,7 @@
     </section>
 
     <section class="page wrap" id="workshop">
-      <div class="page-heading"><div class="eyebrow">РАЗДЕЛ 04 / СОЗДАТЬ</div><h1>Цифровая <em>мастерская</em></h1><p>От идеи до работающего проекта. Здесь можно не только изучать технологии, но и создавать собственные.</p></div>
+      <div class="page-heading"><img class="heading-char" src="assets/characters/bld_measure.webp" width="364" height="520" alt="" loading="lazy" decoding="async"><div class="eyebrow">РАЗДЕЛ 04 / СОЗДАТЬ</div><h1>Цифровая <em>мастерская</em></h1><p>От идеи до работающего проекта. Здесь можно не только изучать технологии, но и создавать собственные.</p></div>
       <div class="workshop-grid">
         <article class="workshop-card"><div class="workshop-preview preview-code"><span>&lt;/&gt;</span><i>01</i><i>10</i><i>11</i></div><div class="topic-tag">ВЕБ-РАЗРАБОТКА</div><h3>Собери свой мини-сайт</h3><p>HTML, CSS и JavaScript — создаём страницы, инструменты и маленькие приложения.</p><span class="coming">В разработке</span></article>
         <article class="workshop-card"><div class="workshop-preview preview-motion"><span class="motion-shape"></span><span class="motion-path"></span></div><div class="topic-tag">АНИМАЦИЯ</div><h3>Оживи свою идею</h3><p>Разберёмся, как устроены кадры, слои, таймлайн и движение объектов.</p><span class="coming">В разработке</span></article>
@@ -111,7 +114,7 @@
     </section>
 
     <section class="page wrap" id="library">
-      <div class="page-heading"><div class="eyebrow">РАЗДЕЛ 05 / СОБРАТЬ ЗНАНИЯ</div><h1>Библиотека <em>открытий</em></h1><p>Словарь понятий, полезные материалы и истории изобретений — всё, к чему захочется вернуться.</p></div>
+      <div class="page-heading"><img class="heading-char" src="assets/characters/eng_point.webp" width="339" height="520" alt="" loading="lazy" decoding="async"><div class="eyebrow">РАЗДЕЛ 05 / СОБРАТЬ ЗНАНИЯ</div><h1>Библиотека <em>открытий</em></h1><p>Словарь понятий, полезные материалы и истории изобретений — всё, к чему захочется вернуться.</p></div>
       <div class="library-search"><span>⌕</span><input id="librarySearch" type="search" placeholder="Найти тему или понятие…" aria-label="Поиск по библиотеке"></div>
       <div class="library-list" id="libraryList">
         <article class="library-item" data-search="морозное пучение грунт вода лёд"><div class="library-index">001</div><div><span class="topic-tag">ГЕОТЕХНИКА</span><h3>Морозное пучение грунта</h3><p>Как образование ледяных линз может поднимать и деформировать грунт.</p></div><span class="library-arrow">↗</span></article>
