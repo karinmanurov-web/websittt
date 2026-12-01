@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2c">
+  <meta name="description" content="Академия любознательных — интерактивные уроки, инженерные миссии и цифровая мастерская для тех, кому интересно, как устроен мир.">
+  <title>Академия любознательных</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Академия любознательных — главная">
+      <span class="brand-mark">А<span>·</span></span>
+      <span class="brand-name">академия<br><b>любознательных</b></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+      <button class="nav-link active" data-tab="home">Главная</button>
+      <button class="nav-link" data-tab="academy">Академия</button>
+      <button class="nav-link" data-tab="why">Почему так?</button>
+      <button class="nav-link" data-tab="missions">Миссии</button>
+      <button class="nav-link" data-tab="workshop">Мастерская</button>
+      <button class="nav-link" data-tab="library">Библиотека</button>
+    </nav>
+    <a class="header-cta" href="#missions" data-open-tab="missions">Начать исследование <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> МЕСТО, ГДЕ ВОПРОСЫ СТАНОВЯТСЯ ОТКРЫТИЯМИ</div>
+          <h1>Мир устроен<br>интереснее, <em>чем кажется.</em></h1>
+          <p class="hero-lead">Исследуй, экспериментируй и находи решения. Здесь инженерия встречается с любопытством, а сложные вещи становятся понятными.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" data-open-tab="missions">Войти в первую миссию <span>→</span></button>
+            <button class="button button-quiet" data-open-tab="academy">Что здесь есть <span>↓</span></button>
+          </div>
+          <div class="hero-note"><span class="note-icon">✳</span><span>Для исследователей <b>8–15 лет</b><br>и всех, кто любит разбираться</span></div>
+        </div>
+        <div class="hero-art" aria-label="Схематичная иллюстрация исследовательской лаборатории">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="planet"><span class="planet-line"></span><span class="planet-dot"></span></div>
+          <div class="floating-card card-blue"><span class="mini-icon">⌁</span><span>Задавай<br><b>вопросы</b></span></div>
+          <div class="floating-card card-yellow"><span class="mini-icon">✳</span><span>Проверяй<br><b>гипотезы</b></span></div>
+          <div class="floating-card card-white"><span class="mini-icon">↗</span><span>Создавай<br><b>своё</b></span></div>
+          <div class="art-caption">LAB / 001 <span>•</span> curiosity in action</div>
+        </div>
+      </div>
+      <div class="wrap home-lower">
+        <div class="section-intro"><div><div class="eyebrow">ТВОЯ ЛАБОРАТОРИЯ</div><h2>Выбирай, что <em>исследовать</em></h2></div><p>Не просто читай ответы — проходи путь от первого вопроса до собственного открытия.</p></div>
+        <div class="feature-grid">
+          <button class="feature-card feature-dark" data-open-tab="academy"><span class="feature-number">01 / УЗНАТЬ</span><span class="feature-symbol">◉</span><h3>Академия<br>любознательных</h3><p>Наука, техника, природа и удивительные идеи — коротко, наглядно и по делу.</p><span class="feature-arrow">↗</span></button>
+          <button class="feature-card feature-lilac" data-open-tab="why"><span class="feature-number">02 / ПОНЯТЬ</span><span class="feature-symbol">⌁</span><h3>Почему так<br>происходит?</h3><p>Разбирай явления по частям и находи причины привычных вещей.</p><span class="feature-arrow">↗</span></button>
+          <button class="feature-card feature-orange" data-open-tab="missions"><span class="feature-number">03 / РЕШИТЬ</span><span class="feature-symbol">⌖</span><h3>Инженерные<br>миссии</h3><p>Реальные ситуации, гипотезы, диагностика и решения с последствиями.</p><span class="feature-arrow">↗</span></button>
+          <button class="feature-card feature-green" data-open-tab="workshop"><span class="feature-number">04 / СОЗДАТЬ</span><span class="feature-symbol">▧</span><h3>Цифровая<br>мастерская</h3><p>Собирай анимации, мини-сайты, схемы и собственные интерактивные проекты.</p><span class="feature-arrow">↗</span></button>
+        </div>
+      </div>
+      <section class="mission-teaser wrap">
+        <div class="teaser-label">ПЕРВАЯ ИНЖЕНЕРНАЯ МИССИЯ <span>№ 001</span></div>
+        <div class="teaser-content"><div><h2>Куда исчезла<br><em>ровная дорога?</em></h2><p>Весной на асфальте появились трещины, ямы и неровности. Что произошло под поверхностью? Разберись как настоящий инженер.</p><button class="button button-primary" data-open-tab="missions">Открыть миссию <span>→</span></button></div><div class="road-visual"><div class="road-surface"></div><div class="soil soil-top"></div><div class="soil soil-bottom"></div><div class="ice-lens"></div><div class="water-drop">⌄</div><span class="road-label label-asphalt">асфальт</span><span class="road-label label-soil">грунт</span><span class="road-label label-ice">ледяные линзы</span></div></div>
+      </section>
+      <footer class="footer wrap"><span>АКАДЕМИЯ ЛЮБОЗНАТЕЛЬНЫХ</span><span>Учись замечать. Пробуй объяснять. Создавай.</span><span>© 2026</span></footer>
+    </section>
+
+    <section class="page wrap" id="academy">
+      <div class="page-heading"><div class="eyebrow">РАЗДЕЛ 01 / УЗНАТЬ</div><h1>Академия <em>любознательных</em></h1><p>Большие темы — маленькими понятными шагами. Выбирай направление и начинай исследовать.</p></div>
+      <div class="topic-grid">
+        <article class="topic-card"><span class="topic-icon">⚙</span><span class="topic-tag">ТЕХНИКА</span><h3>Как всё работает</h3><p>Механизмы, машины, материалы, конструкции и инженерные решения вокруг нас.</p><span class="coming">Первые материалы скоро</span></article>
+        <article class="topic-card"><span class="topic-icon">⌁</span><span class="topic-tag">ПРИРОДА</span><h3>Силы и явления</h3><p>Вода, ветер, температура, свет и процессы, которые меняют наш мир.</p><span class="coming">Первые материалы скоро</span></article>
+        <article class="topic-card"><span class="topic-icon">◎</span><span class="topic-tag">НАУКА</span><h3>Научный метод</h3><p>Наблюдай, задавай вопросы, выдвигай гипотезы и проверяй их.</p><span class="coming">Первые материалы скоро</span></article>
+        <article class="topic-card"><span class="topic-icon">⌂</span><span class="topic-tag">СРЕДА</span><h3>Города и сооружения</h3><p>Почему здания стоят, дороги разрушаются, а мосты выдерживают нагрузку.</p><span class="coming">Первые материалы скоро</span></article>
+      </div>
+    </section>
+
+    <section class="page wrap" id="why">
+      <div class="page-heading"><div class="eyebrow">РАЗДЕЛ 02 / ПОНЯТЬ</div><h1>Почему так <em>происходит?</em></h1><p>Здесь мы не ограничиваемся ответом «потому что». Мы раскладываем явление на причины и связи.</p></div>
+      <div class="why-feature"><div class="why-number">01</div><div><span class="topic-tag">ПЕРВОЕ ИССЛЕДОВАНИЕ</span><h2>Почему зимой грунт поднимается, а весной дорога трескается?</h2><p>Начнём с морозного пучения: узнаем, как вода, холод и свойства грунта могут изменить поверхность дороги.</p><button class="text-button" data-open-tab="missions">Перейти к инженерной миссии <span>→</span></button></div><div class="why-graphic"><div class="frost-ring">−°</div><div class="frost-lines"></div><span>FROST / HEAVE</span></div></div>
+      <div class="coming-strip"><span>СЛЕДУЮЩИЕ ТЕМЫ</span><span>Почему мосты не падают?</span><span>Откуда берётся радуга?</span><span>Как работает водопровод?</span></div>
+    </section>
+
+    <section class="page wrap" id="missions">
+      <div class="page-heading"><div class="eyebrow">РАЗДЕЛ 03 / РЕШИТЬ</div><h1>Инженерные <em>миссии</em></h1><p>Ты — исследователь. Перед тобой проблема, а все ответы предстоит найти самостоятельно.</p></div>
+      <div class="mission-layout">
+        <aside class="mission-sidebar"><div class="mission-id">FIELD CASE <b>001</b></div><div class="mission-status"><span class="status-dot"></span> ДОСТУПНА</div><h3>Весеннее разрушение дороги</h3><p>На загородной дороге после зимы появились трещины, просадки и выбоины.</p><div class="mission-meta"><span>◷ 10–15 мин</span><span>⌖ Геотехника</span><span>◇ Начальный уровень</span></div><div class="mission-progress"><div class="progress-label"><span>ТВОЙ ПРОГРЕСС</span><b id="progressText">0%</b></div><div class="progress-track"><span id="progressBar"></span></div></div></aside>
+        <div class="mission-main">
+          <div class="mission-step-label" id="stepLabel">ЭТАП 01 / СИТУАЦИЯ</div>
+          <div id="missionContent" aria-live="polite">
+            <h2>Что случилось с дорогой?</h2>
+            <p class="mission-copy">Представь: наступила весна. Снег растаял, и на участке дороги обнаружились трещины, неровности и несколько глубоких выбоин. Осенью покрытие было почти ровным.</p>
+            <div class="case-scene"><div class="scene-sky"></div><div class="scene-ground"></div><div class="scene-road"><i></i><i></i><i></i></div><div class="scene-crack"></div><div class="scene-marker">!</div></div>
+            <div class="question-box"><b>Твоя задача</b><p>Выяснить, почему дорога разрушилась, и предложить инженерное решение, которое поможет снизить риск повторения проблемы.</p></div>
+            <button class="button button-primary" id="missionNext">Начать расследование <span>→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page wrap" id="workshop">
+      <div class="page-heading"><div class="eyebrow">РАЗДЕЛ 04 / СОЗДАТЬ</div><h1>Цифровая <em>мастерская</em></h1><p>От идеи до работающего проекта. Здесь можно не только изучать технологии, но и создавать собственные.</p></div>
+      <div class="workshop-grid">
+        <article class="workshop-card"><div class="workshop-preview preview-code"><span>&lt;/&gt;</span><i>01</i><i>10</i><i>11</i></div><div class="topic-tag">ВЕБ-РАЗРАБОТКА</div><h3>Собери свой мини-сайт</h3><p>HTML, CSS и JavaScript — создаём страницы, инструменты и маленькие приложения.</p><span class="coming">В разработке</span></article>
+        <article class="workshop-card"><div class="workshop-preview preview-motion"><span class="motion-shape"></span><span class="motion-path"></span></div><div class="topic-tag">АНИМАЦИЯ</div><h3>Оживи свою идею</h3><p>Разберёмся, как устроены кадры, слои, таймлайн и движение объектов.</p><span class="coming">В разработке</span></article>
+        <article class="workshop-card"><div class="workshop-preview preview-drawing"><span>△</span><span>⌑</span><span>○</span></div><div class="topic-tag">ЧЕРТЕЖИ И 3D</div><h3>Думай как конструктор</h3><p>Схемы, чертежи, геометрия и первые шаги в цифровом проектировании.</p><span class="coming">В разработке</span></article>
+      </div>
+    </section>
+
+    <section class="page wrap" id="library">
+      <div class="page-heading"><div class="eyebrow">РАЗДЕЛ 05 / СОБРАТЬ ЗНАНИЯ</div><h1>Библиотека <em>открытий</em></h1><p>Словарь понятий, полезные материалы и истории изобретений — всё, к чему захочется вернуться.</p></div>
+      <div class="library-search"><span>⌕</span><input id="librarySearch" type="search" placeholder="Найти тему или понятие…" aria-label="Поиск по библиотеке"></div>
+      <div class="library-list" id="libraryList">
+        <article class="library-item" data-search="морозное пучение грунт вода лёд"><div class="library-index">001</div><div><span class="topic-tag">ГЕОТЕХНИКА</span><h3>Морозное пучение грунта</h3><p>Как образование ледяных линз может поднимать и деформировать грунт.</p></div><span class="library-arrow">↗</span></article>
+        <article class="library-item" data-search="дорожная одежда асфальт основание щебень"><div class="library-index">002</div><div><span class="topic-tag">ДОРОГИ</span><h3>Из чего состоит дорога?</h3><p>Асфальт, основание, дополнительные слои и роль каждого из них.</p></div><span class="library-arrow">↗</span></article>
+        <article class="library-item" data-search="дренаж вода водоотвод"><div class="library-index">003</div><div><span class="topic-tag">ИНЖЕНЕРНЫЕ СИСТЕМЫ</span><h3>Зачем нужен дренаж?</h3><p>Как отвод воды помогает защищать грунт и сооружения.</p></div><span class="library-arrow">↗</span></article>
+        <p class="empty-search" id="emptySearch" hidden>Ничего не найдено. Попробуй другое слово.</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
