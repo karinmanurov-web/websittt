@@ -369,3 +369,22 @@ em{font-style:normal}
 .sim-readout p{font-size:12px;line-height:1.55;margin:0;color:var(--text)}
 .simulator-footnote{margin-top:13px;padding:11px 12px;background:#f4f1e8;border-radius:10px;font-size:10px;line-height:1.55;color:#655f55}
 @media(max-width:700px){.heave-simulator{padding:14px}.simulator-controls,.simulator-visual{grid-template-columns:1fr}.sim-ground{height:175px}.sim-readout{min-height:145px}}
+
+
+/* Инженерные вмешательства в учебной модели */
+.sim-interventions{margin-top:15px;padding:15px;border:2px solid var(--ink);border-radius:14px;background:var(--yellow-soft);display:grid;gap:9px}
+.sim-intervention-heading{display:grid;gap:6px;margin-bottom:3px}
+.sim-intervention-heading>span,.sim-comparison span{font-size:10px;font-weight:900;letter-spacing:.09em;color:#6f5a2c}
+.sim-intervention-heading>b{font-size:15px;line-height:1.35}
+.sim-intervention-heading p{margin:0;font-size:12px;line-height:1.5;color:var(--text)}
+.sim-action{display:flex;align-items:flex-start;gap:10px;padding:11px;border:2px solid #d5bd79;border-radius:11px;background:#fffdf6;cursor:pointer}
+.sim-action input{width:18px;height:18px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--grass-dark)}
+.sim-action span{display:grid;gap:4px}
+.sim-action b{font-size:12px}
+.sim-action small{font-size:11px;line-height:1.4;color:#69616a}
+.sim-comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;border:2px solid var(--ink);border-radius:11px;background:#fff}
+.sim-comparison>div{display:grid;gap:5px}
+.sim-comparison>div b{font-size:18px;font-variant-numeric:tabular-nums}
+.sim-comparison p{grid-column:1/-1;margin:0;padding-top:8px;border-top:1px dashed #c9c1b2;font-size:11px;line-height:1.5;color:var(--text)}
+.sim-reset{justify-self:start;margin:0!important;padding:8px 12px!important;font-size:12px!important}
+@media(max-width:700px){.sim-interventions{padding:12px}.sim-comparison{gap:7px}.sim-comparison>div b{font-size:16px}}
