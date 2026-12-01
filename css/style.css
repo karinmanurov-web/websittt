@@ -432,3 +432,27 @@ em{font-style:normal}
 .bridge-meter>b{font-size:15px}
 .bridge-meter p{margin:0;font-size:12px;line-height:1.5;color:var(--text)}
 @media(max-width:700px){.mission-picker,.bridge-lab-controls{grid-template-columns:1fr}.mission-pick{padding:13px}.bridge-scene{height:165px}}
+
+
+/* Короткие визуальные пояснения инженерных понятий в миссии о мосте */
+.engineering-note{margin:16px 0;padding:16px;border:var(--border);border-radius:16px;background:#fff8e9;box-shadow:0 3px 0 var(--ink)}
+.engineering-tag{display:inline-block;padding:5px 8px;border:2px solid var(--ink);border-radius:7px;background:var(--yellow);font-size:9px;font-weight:900;letter-spacing:.08em}
+.engineering-note h3{margin:10px 0 6px;font-size:17px}
+.engineering-note>p{margin:0;font-size:12px;line-height:1.55;color:var(--text)}
+.beam-forces{display:grid;grid-template-columns:1fr;gap:0;margin:13px auto 10px;max-width:330px;text-align:center}
+.force-zone{display:grid;gap:2px;padding:8px;border:2px solid var(--ink);font-size:10px}
+.force-zone b{font-size:11px}
+.force-zone span{font-size:10px}
+.force-zone i{font-style:normal;font-size:15px;font-weight:900;letter-spacing:.35em}
+.force-compression{background:#ffd9bb;border-radius:10px 10px 0 0}
+.force-tension{background:#d6eaff;border-radius:0 0 10px 10px}
+.force-beam{height:9px;background:#b78a54;border:2px solid var(--ink);border-radius:3px}
+.engineering-note .engineering-hint{margin-top:8px;padding:9px;background:#fff;border-radius:9px;font-size:11px}
+.engineering-note-small{background:var(--blue-soft)}
+.support-reaction{position:relative;max-width:330px;height:86px;margin:12px auto 2px;padding-top:2px;text-align:center}
+.support-reaction>span{display:block;font-size:10px;font-weight:800}
+.reaction-beam{height:9px;margin:10px 14% 0;background:#b78a54;border:2px solid var(--ink);border-radius:3px}
+.reaction-piers{display:flex;justify-content:space-between;margin:0 14%;height:28px}
+.reaction-piers i{width:14px;height:28px;background:#d9d4c9;border:2px solid var(--ink);border-top:0;font-style:normal;font-size:17px;font-weight:900;color:#267b45}
+.support-reaction small{display:block;font-size:9px;font-weight:800;color:var(--text)}
+@media(max-width:700px){.engineering-note{padding:13px}.engineering-note h3{font-size:15px}}
