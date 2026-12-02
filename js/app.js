@@ -45,7 +45,7 @@ let activeMission='road';
 let bridgeState={step:0,answers:{},completed:false};
 try{const savedBridge=JSON.parse(localStorage.getItem('academy-mission-002-state')||'null');if(savedBridge&&Number.isInteger(savedBridge.step)&&savedBridge.step>=0&&savedBridge.step<=6)bridgeState={...bridgeState,...savedBridge,answers:savedBridge.answers||{}};}catch(error){console.warn('Не удалось восстановить прогресс миссии 002',error);}
 function saveBridge(){try{localStorage.setItem('academy-mission-002-state',JSON.stringify(bridgeState));}catch(error){console.warn('Не удалось сохранить прогресс моста',error);}}
-function switchMission(which){activeMission=which;document.querySelectorAll('.mission-pick').forEach(x=>x.classList.toggle('active',x.dataset.mission===which));const bridge=which==='bridge',tower=which==='tower',quake=which==='quake',materials=which==='materials';document.getElementById('sidebarCase').textContent=materials?'005':quake?'004':tower?'003':bridge?'002':'001';document.getElementById('sidebarTitle').textContent=materials?'Почему одни материалы гнутся, а другие ломаются?':quake?'Почему здания выдерживают землетрясения?':tower?'Почему башня не падает?':bridge?'Сможет ли мост выдержать грузовик?':'Весеннее разрушение дороги';document.getElementById('sidebarDescription').textContent=materials?'Сравни свойства материалов и выясни, почему они по-разному реагируют на нагрузку.':quake?'Исследуй колебания грунта, резонанс и способы защиты зданий.':tower?'Исследуй, как высота, ширина основания и боковой ветер влияют на устойчивость башни.':bridge?'На старом мосту заметно прогибается пролёт, когда рядом оказывается тяжёлый грузовик.':'На загородной дороге после зимы появились трещины, просадки и выбоины.';document.getElementById('sidebarTime').textContent=materials?'◷ 8–12 мин':quake?'◷ 10–12 мин':tower?'◷ 8–12 мин':bridge?'◷ 8–12 мин':'◷ 10–15 мин';document.getElementById('sidebarTopic').textContent=materials?'⌖ Материаловедение':quake?'⌖ Сейсмостойкость':tower?'⌖ Статика':bridge?'⌖ Механика':'⌖ Геотехника';renderMission();}
+function switchMission(which){activeMission=which;document.querySelectorAll('.mission-pick').forEach(x=>x.classList.toggle('active',x.dataset.mission===which));const bridge=which==='bridge',tower=which==='tower',quake=which==='quake',materials=which==='materials',thermal=which==='thermal';document.getElementById('sidebarCase').textContent=thermal?'006':materials?'005':quake?'004':tower?'003':bridge?'002':'001';document.getElementById('sidebarTitle').textContent=thermal?'Почему один дом быстро остывает?':materials?'Почему одни материалы гнутся, а другие ломаются?':quake?'Почему здания выдерживают землетрясения?':tower?'Почему башня не падает?':bridge?'Сможет ли мост выдержать грузовик?':'Весеннее разрушение дороги';document.getElementById('sidebarDescription').textContent=thermal?'Исследуй, как стены, утепление и разница температур влияют на потерю тепла.':materials?'Сравни свойства материалов и выясни, почему они по-разному реагируют на нагрузку.':quake?'Исследуй колебания грунта, резонанс и способы защиты зданий.':tower?'Исследуй, как высота, ширина основания и боковой ветер влияют на устойчивость башни.':bridge?'На старом мосту заметно прогибается пролёт, когда рядом оказывается тяжёлый грузовик.':'На загородной дороге после зимы появились трещины, просадки и выбоины.';document.getElementById('sidebarTime').textContent=thermal?'◷ 8–12 мин':materials?'◷ 8–12 мин':quake?'◷ 10–12 мин':tower?'◷ 8–12 мин':bridge?'◷ 8–12 мин':'◷ 10–15 мин';document.getElementById('sidebarTopic').textContent=thermal?'⌖ Теплотехника':materials?'⌖ Материаловедение':quake?'⌖ Сейсмостойкость':tower?'⌖ Статика':bridge?'⌖ Механика':'⌖ Геотехника';renderMission();}
 document.querySelectorAll('.mission-pick').forEach(x=>x.addEventListener('click',()=>switchMission(x.dataset.mission)));
 function renderBridgeMission(){
  const step=bridgeState.step;const labels=['ЭТАП 01 / СИТУАЦИЯ','ЭТАП 02 / ГИПОТЕЗА','ЭТАП 03 / ЭКСПЕРИМЕНТ','ЭТАП 04 / ДАННЫЕ','ЭТАП 05 / РЕШЕНИЕ','ЭТАП 06 / ВЫВОД','МИССИЯ ЗАВЕРШЕНА'];const progress=[0,18,38,58,78,92,100];stepLabel.textContent=labels[step];updateProgress(progress[step]);
@@ -345,7 +345,105 @@ function renderMaterialsMission(){
  }
 }
 
+let thermalState={step:0,answers:{},completed:false};
+try{const savedThermal=JSON.parse(localStorage.getItem('academy-mission-006-state')||'null');if(savedThermal&&Number.isInteger(savedThermal.step)&&savedThermal.step>=0&&savedThermal.step<=6)thermalState={...thermalState,...savedThermal,answers:savedThermal.answers||{}};}catch(error){console.warn('Не удалось восстановить прогресс миссии 006',error);}
+function saveThermal(){try{localStorage.setItem('academy-mission-006-state',JSON.stringify(thermalState));}catch(error){console.warn('Не удалось сохранить прогресс миссии 006',error);}}
+function renderThermalMission(){
+ const step=thermalState.step;
+ const labels=['ЭТАП 01 / СИТУАЦИЯ','ЭТАП 02 / ГИПОТЕЗА','ЭТАП 03 / ЭКСПЕРИМЕНТ','ЭТАП 04 / ПОНЯТИЕ','ЭТАП 05 / РЕШЕНИЕ','ЭТАП 06 / ВЫВОД','МИССИЯ ЗАВЕРШЕНА'];
+ const progress=[0,18,38,58,78,92,100];stepLabel.textContent=labels[step];updateProgress(progress[step]);
+ const next=n=>{thermalState.step=n;saveThermal();renderThermalMission();};
+ if(step===0){
+  missionContent.innerHTML=['<h2>В одном доме тепло, в другом холодно</h2><p class="mission-copy">На улице мороз. В одном доме тепло держится долго, а другой быстро остывает, хотя отопление одинаковое.</p>',
+  '<div class="thermal-scene"><div class="thermal-house warm"><i class="thermal-window"></i><b>ТЕПЛО</b><span>утеплённый дом</span></div><div class="thermal-house cold"><i class="thermal-window"></i><b>ХОЛОДНО</b><span>тепло уходит</span></div><div class="thermal-snow">❄　❄　❄</div></div>',
+  note('Строитель: «Может, просто поставить батарею побольше?»','Инженер: «Сначала выясним, куда уходит тепло и как замедлить его потерю».'),
+  '<div class="mission-callout"><span>ТВОЯ МИССИЯ</span><b>Найти, почему дом теряет тепло, и предложить способы сохранить его.</b></div>',
+  '<button class="button button-primary" id="thermalNext">Начать исследование <span>→</span></button>'].join('');
+  document.getElementById('thermalNext').addEventListener('click',()=>next(1));
+ }
+ if(step===1){
+  missionContent.innerHTML=['<h2>Куда может уходить тепло?</h2>',note('Инженер: «Что влияет на скорость остывания дома?»','Выбери главные причины.'),
+  '<div class="choice-list">',
+  option('thermalHypothesis','walls','Тепло проходит через стены, крышу и пол','Ограждающие конструкции передают тепло наружу.','radio',thermalState.answers.hypothesis==='walls'),
+  option('thermalHypothesis','windows','Окна и щели тоже влияют','Через окна и с потоками воздуха может уходить тепло.','radio',thermalState.answers.hypothesis==='windows'),
+  option('thermalHypothesis','difference','Важна разница температур','Чем больше разница между домом и улицей, тем интенсивнее теплообмен при прочих равных.','radio',thermalState.answers.hypothesis==='difference'),
+  option('thermalHypothesis','paint','Цвет обоев внутри','Сам по себе цвет обоев почти не определяет теплопотери дома.','radio',thermalState.answers.hypothesis==='paint'),
+  '</div><div id="thermalHypothesisFeedback"></div><button class="button button-primary" id="thermalHypothesisCheck">Проверить гипотезу <span>→</span></button>'].join('');
+  bindOptions('thermalHypothesis');
+  document.getElementById('thermalHypothesisCheck').addEventListener('click',()=>{const v=missionContent.querySelector('input[name="thermalHypothesis"]:checked');if(!v)return feedback('thermalHypothesisFeedback','Сначала выбери гипотезу.',true);thermalState.answers.hypothesis=v.value;next(2);});
+ }
+ if(step===2){
+  missionContent.innerHTML=['<h2>Проведи теплоизоляционный эксперимент</h2><p class="mission-copy">Выбери материал стены, толщину утеплителя и разницу температур. Сравни условную потерю тепла.</p>',
+  '<div class="thermal-lab"><div class="thermal-controls">',
+  '<label><b>Материал стены</b><select id="thermalMaterial"><option value="brick">Кирпич</option><option value="wood">Дерево</option><option value="concrete">Бетон</option></select></label>',
+  '<label><b>Толщина утеплителя</b><output id="thermalInsulationValue">5 см</output><input id="thermalInsulation" type="range" min="0" max="20" value="5" step="1"></label>',
+  '<label class="thermal-temp-control"><b>Разница температур</b><output id="thermalDeltaValue">30 °C</output><input id="thermalDelta" type="range" min="5" max="50" value="30" step="5"></label>',
+  '</div><div class="thermal-model"><div class="thermal-inside"><b>ВНУТРИ</b><span>+20 °C</span><i>⌂</i></div><div class="thermal-wall" id="thermalWall"><i class="thermal-insulation-layer" id="thermalInsulationLayer"></i><i class="thermal-heat-arrow">» » »</i></div><div class="thermal-outside"><b>СНАРУЖИ</b><span id="thermalOutsideTemp">−10 °C</span><i>❄</i></div></div>',
+  '<div class="thermal-readout" id="thermalReadout"><span>УСЛОВНЫЙ ИНДЕКС ТЕПЛОПОТЕРЬ</span><b id="thermalLossValue">—</b><div class="risk-track"><i id="thermalLossFill"></i></div><p id="thermalExplanation">Измени параметры и сравни результат.</p></div>',
+  '<p class="simulator-footnote">Это сравнительная учебная модель, а не расчёт отопления или теплопотерь здания. Она не учитывает площадь стен, окна, крышу, вентиляцию, мостики холода, влажность и реальные характеристики материалов.</p></div>',
+  '<button class="button button-primary" id="thermalNext">Узнать, как движется тепло <span>→</span></button>'].join('');
+  const material=document.getElementById('thermalMaterial'),insulation=document.getElementById('thermalInsulation'),delta=document.getElementById('thermalDelta');
+  function updateThermal(){
+   const factors={brick:0.72,wood:0.48,concrete:0.9},names={brick:'Кирпичная стена',wood:'Деревянная стена',concrete:'Бетонная стена'};
+   const m=material.value,t=Number(insulation.value),d=Number(delta.value);
+   const raw=d*factors[m]/(1+t/5);
+   const score=Math.max(1,Math.min(100,Math.round(raw*2.1)));
+   const outside=20-d;
+   document.getElementById('thermalInsulationValue').textContent=t+' см';
+   document.getElementById('thermalDeltaValue').textContent=d+' °C';
+   document.getElementById('thermalOutsideTemp').textContent=(outside<0?'−':'+')+Math.abs(outside)+' °C';
+   document.getElementById('thermalLossValue').textContent=score+' / 100';
+   document.getElementById('thermalLossFill').style.width=score+'%';
+   document.getElementById('thermalExplanation').textContent=score>65?'В этой модели тепло уходит быстро: увеличь утепление или уменьши разницу температур.':score>35?'Потери умеренные в рамках модели. Дополнительное утепление уменьшит условный показатель.':'Условные потери невелики. В настоящем доме нужно проверить также окна, крышу, пол и вентиляцию.';
+   document.getElementById('thermalWall').dataset.material=m;
+   document.getElementById('thermalInsulationLayer').style.width=(t/20*32)+'%';
+   document.getElementById('thermalWall').dataset.insulated=t>0?'true':'false';
+   document.getElementById('thermalReadout').dataset.state=score>65?'warning':'normal';
+   document.getElementById('thermalWall').setAttribute('aria-label',names[m]+', утеплитель '+t+' сантиметров');
+  }
+  [material,insulation,delta].forEach(el=>{el.addEventListener('input',updateThermal);el.addEventListener('change',updateThermal);});updateThermal();
+  document.getElementById('thermalNext').addEventListener('click',()=>next(3));
+ }
+ if(step===3){
+  missionContent.innerHTML=['<h2>Тепло передаётся тремя способами</h2>',
+  '<div class="engineering-note"><span class="engineering-tag">ТЕПЛОПРОВОДНОСТЬ</span><h3>Через материал</h3><p>Энергия передаётся от более тёплых участков к холодным внутри материала. Утеплитель замедляет этот перенос.</p><div class="thermal-concept-demo conduction"><i></i><i></i><i></i><span>стена</span></div></div>',
+  '<div class="engineering-note"><span class="engineering-tag">КОНВЕКЦИЯ</span><h3>Потоками воздуха</h3><p>Тёплый воздух может уходить через щели, а холодный — проникать внутрь. Вентиляция тоже переносит тепло, но нужна для качества воздуха.</p><div class="thermal-concept-demo convection">↗　↘　↗</div></div>',
+  '<div class="engineering-note"><span class="engineering-tag">ТЕПЛОВОЕ ИЗЛУЧЕНИЕ</span><h3>Энергией волн</h3><p>Поверхности обмениваются тепловым излучением. Оно не требует движения воздуха или прямого контакта.</p><div class="thermal-concept-demo radiation">☀　〰　〰　▥</div></div>',
+  note('Инженер: «Утепление стен — только часть задачи»','Важно продумать крышу, пол, окна, герметичность и вентиляцию.'),
+  '<button class="button button-primary" id="thermalNext">Спроектировать тёплый дом <span>→</span></button>'].join('');
+  document.getElementById('thermalNext').addEventListener('click',()=>next(4));
+ }
+ if(step===4){
+  missionContent.innerHTML=['<h2>Собери план тёплого дома</h2>',note('Сметчица: «У нас ограниченный бюджет. Что даст разумный результат?»','Выбери подходящие меры.'),
+  '<div class="choice-list">',
+  option('thermalSolution','insulation','Утеплить стены, крышу и пол по проекту','Снижает передачу тепла через ограждающие конструкции.','checkbox',thermalState.answers.solutions?.includes('insulation')),
+  option('thermalSolution','windows','Установить подходящие энергоэффективные окна','Помогает снизить потери через остекление и рамы.','checkbox',thermalState.answers.solutions?.includes('windows')),
+  option('thermalSolution','seal','Устранить неконтролируемые щели и продувание','Снижает нежелательный воздухообмен.','checkbox',thermalState.answers.solutions?.includes('seal')),
+  option('thermalSolution','ventilation','Предусмотреть правильную вентиляцию','Нужна для свежего воздуха; систему выбирают с учётом теплопотерь.','checkbox',thermalState.answers.solutions?.includes('ventilation')),
+  option('thermalSolution','paint','Покрасить стены в яркий цвет','Цвет сам по себе не заменяет теплоизоляцию.','checkbox',thermalState.answers.solutions?.includes('paint')),
+  '</div><div id="thermalSolutionFeedback"></div><button class="button button-primary" id="thermalSolutionCheck">Проверить план <span>→</span></button>'].join('');
+  bindOptions('thermalSolution','checkbox');
+  document.getElementById('thermalSolutionCheck').addEventListener('click',()=>{const vals=[...missionContent.querySelectorAll('input[name="thermalSolution"]:checked')].map(x=>x.value);thermalState.answers.solutions=vals;if(!vals.some(x=>['insulation','windows','seal'].includes(x))||vals.includes('paint')){saveThermal();return feedback('thermalSolutionFeedback','Выбери хотя бы одну меру, которая действительно помогает уменьшить теплопотери. Вентиляцию важно сохранить, а не отключать.',true);}next(5);});
+ }
+ if(step===5){
+  const vals=thermalState.answers.solutions||[];
+  missionContent.innerHTML=['<h2>Дом готов к холодам!</h2><p class="mission-copy">Ты учёл не только стены, но и окна, щели и вентиляцию.</p>',
+  '<div class="solution-plan"><span>ЗАПОМНИ</span><b>Снизить потери — не значит просто сильнее греть</b><p>Теплоизоляция замедляет передачу тепла, герметичность уменьшает неконтролируемый воздухообмен, а вентиляция обеспечивает свежий воздух. Все решения должны работать вместе.</p></div>',
+  '<div class="mission-feedback">'+(vals.includes('ventilation')?'Отлично: ты не забыл о вентиляции.':'Подсказка на будущее: утеплённому дому всё равно нужна правильно устроенная вентиляция.')+'</div>',
+  note('Инженер: «Тёплый дом — это продуманная система»','Для настоящего проекта нужны расчёты теплотехники, климатические данные и проверка защиты от влаги и конденсата.'),
+  '<button class="button button-primary" id="thermalFinish">Завершить миссию <span>✓</span></button>'].join('');
+  document.getElementById('thermalFinish').addEventListener('click',()=>{thermalState.completed=true;thermalState.step=6;saveThermal();renderThermalMission();});
+ }
+ if(step===6){
+  missionContent.innerHTML=['<div class="mission-complete-mark">★</div><h2>Тепловая лаборатория закрыта!</h2><p class="mission-copy">Ты исследовал теплопотери, сравнил утепление и собрал план тёплого дома.</p>',
+  '<div class="mission-callout"><span>ДОСЬЕ №006 ЗАКРЫТО</span><b>Тепло сохраняют не одна толстая стена, а продуманная оболочка и вентиляция.</b></div>',
+  '<button class="button button-primary" id="thermalRestart">Пройти миссию заново <span>↻</span></button>'].join('');
+  document.getElementById('thermalRestart').addEventListener('click',()=>{thermalState={step:0,answers:{},completed:false};saveThermal();renderThermalMission();});
+ }
+}
+
 function renderMission(){
+ if(activeMission==='thermal'){renderThermalMission();return;}
  if(activeMission==='materials'){renderMaterialsMission();return;}
  if(activeMission==='tower'){renderTowerMission();return;}
  if(activeMission==='bridge'){renderBridgeMission();return;}
