@@ -586,3 +586,41 @@ em{font-style:normal}
 .materials-task{padding:14px;border:var(--border);border-radius:15px;background:#fff8e9}
 .materials-task>p{margin:6px 0 12px;font-size:12px;color:var(--text)}
 @media(max-width:700px){.materials-controls{grid-template-columns:1fr}.materials-scene{height:165px}.materials-test-area{height:175px}}
+
+/* FIELD CASE 006 — теплоизоляция и теплопередача */
+.thermal-scene{height:190px;display:flex;align-items:flex-end;justify-content:space-evenly;gap:12px;position:relative;overflow:hidden;padding:18px 12px 25px;margin:18px 0;border:var(--border);border-radius:16px;background:linear-gradient(#bfe6fb 0 70%,#fff 70%)}
+.thermal-house{width:39%;height:100px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:3px solid var(--ink);border-radius:5px 5px 2px 2px;background:#ffe4a3;box-shadow:0 5px 0 #0002}
+.thermal-house:before{content:"";position:absolute;left:-9px;right:-9px;top:-25px;height:42px;background:#ff9b55;border:3px solid var(--ink);transform:skewY(-16deg);z-index:0}
+.thermal-house>*{position:relative;z-index:1}.thermal-house b{font-size:12px}.thermal-house span{font-size:9px;font-weight:700}
+.thermal-house.warm{outline:4px solid #e8a92a;outline-offset:3px}.thermal-house.cold{background:#d9e8f4}.thermal-house.cold:before{background:#9eafc2}
+.thermal-window{width:27px;height:25px;border:3px solid var(--ink);background:linear-gradient(90deg,transparent 45%,var(--ink) 45% 55%,transparent 55%),linear-gradient(transparent 45%,var(--ink) 45% 55%,transparent 55%),#a9ddf4}
+.thermal-snow{position:absolute;top:8px;right:10px;font-size:15px;color:#fff}
+.thermal-lab{display:grid;gap:13px;margin:18px 0;padding:14px;border:var(--border);border-radius:17px;background:#fff}
+.thermal-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.thermal-controls label{display:grid;gap:7px;padding:10px;border:2px solid #e6dfce;border-radius:12px;background:#fffdf6}
+.thermal-controls label b{font-size:12px}.thermal-controls output{font-size:13px;font-weight:900;color:#79510b}
+.thermal-controls input{width:100%;accent-color:var(--orange)}.thermal-controls select{width:100%;padding:9px;border:2px solid var(--ink);border-radius:9px;background:#fff;font:600 12px Rubik}
+.thermal-temp-control{grid-column:1/-1}
+.thermal-model{min-height:180px;display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:stretch;overflow:hidden;border:2px solid var(--ink);border-radius:12px;background:#d9effb}
+.thermal-inside,.thermal-outside{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:9px;text-align:center}
+.thermal-inside{background:#ffe5a7}.thermal-outside{background:#d9effb}
+.thermal-inside b,.thermal-outside b{font-size:10px}.thermal-inside span,.thermal-outside span{font-size:13px;font-weight:900}
+.thermal-inside i,.thermal-outside i{font-size:30px;font-style:normal}
+.thermal-wall{position:relative;display:flex;align-items:center;justify-content:center;border-left:7px solid #bd8d55;border-right:7px solid #bd8d55;background:#d8b27d;overflow:hidden}
+.thermal-wall[data-material="brick"]{background:repeating-linear-gradient(0deg,#c77950 0 13px,#f3d1a7 14px 17px)}
+.thermal-wall[data-material="wood"]{background:repeating-linear-gradient(0deg,#d9a76b 0 12px,#9c6a3e 13px 15px)}
+.thermal-wall[data-material="concrete"]{background:#aeb8bf}
+.thermal-insulation-layer{position:absolute;right:0;top:0;bottom:0;width:8%;background:repeating-linear-gradient(135deg,#fff1a7,#fff1a7 5px,#e6bd52 6px,#e6bd52 8px);border-left:2px dashed #8a641c;transition:width .2s}
+.thermal-wall[data-insulated="true"] .thermal-heat-arrow{opacity:.35}
+.thermal-heat-arrow{position:relative;z-index:1;font-size:14px;font-weight:900;color:#b24d20;letter-spacing:-3px}
+.thermal-readout{padding:12px;border:2px solid var(--ink);border-radius:12px;background:var(--blue-soft)}
+.thermal-readout>span{display:block;font-size:10px;font-weight:900;letter-spacing:.04em}
+.thermal-readout>b{display:block;margin:5px 0;font-size:21px}
+.thermal-readout p{margin:7px 0 0;font-size:12px;line-height:1.5;color:var(--text)}
+.thermal-readout[data-state="warning"]{background:#ffd9bb}
+.thermal-concept-demo{min-height:48px;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;border:2px solid var(--ink);border-radius:10px;background:#fff8e9;font-size:19px;font-weight:900}
+.thermal-concept-demo.conduction{background:repeating-linear-gradient(90deg,#f3d1a7 0 18px,#d8b27d 19px 22px)}
+.thermal-concept-demo.conduction i{width:9px;height:9px;border-radius:50%;background:#e76b32;box-shadow:15px 0 #e76b32,30px 0 #e76b32}
+.thermal-concept-demo.convection{color:#2c83b6;letter-spacing:8px}
+.thermal-concept-demo.radiation{color:#d66b22}
+@media(max-width:700px){.thermal-controls{grid-template-columns:1fr}.thermal-temp-control{grid-column:auto}.thermal-scene{height:175px}.thermal-model{min-height:155px}.thermal-inside,.thermal-outside{padding:5px}.thermal-inside b,.thermal-outside b{font-size:9px}}
